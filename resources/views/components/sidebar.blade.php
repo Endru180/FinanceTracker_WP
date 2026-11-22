@@ -5,6 +5,7 @@
         ['label' => 'Dashboard', 'icon' => '⊞', 'route' => 'dashboard', 'match' => 'dashboard'],
         ['label' => 'Transactions', 'icon' => '≡', 'route' => 'transactions.index', 'match' => 'transactions.*'],
         ['label' => 'Goals', 'icon' => '◆', 'route' => 'goals.index', 'match' => 'goals.*'],
+        ['label' => 'About', 'icon' => 'ⓘ', 'route' => 'about', 'match' => 'about'],
     ];
     $profileActive = request()->routeIs('profile');
     $profileClass = 'flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left transition-colors hover:bg-surface-raised '
@@ -23,7 +24,7 @@
        }"
        class="fixed left-0 top-0 flex h-screen w-60 flex-col border-r border-border bg-surface">
     <div class="px-6 py-6">
-        <span class="font-display text-lg font-semibold text-ink">Finance<span class="text-accent">.</span></span>
+        <span class="font-display text-lg font-semibold text-ink">Mantra<span class="text-accent">.</span></span>
     </div>
 
     <nav class="flex-1 px-3">
