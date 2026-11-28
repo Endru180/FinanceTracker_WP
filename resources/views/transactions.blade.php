@@ -6,18 +6,7 @@ $option = 'flex w-full items-center justify-between px-4 py-2 text-left text-sm 
 
 <x-layout title="Transactions">
     <main class="ml-60 px-10 py-10 pb-28"
-        x-data="{
-              filterOpen: false, group: null,
-              pop: null, px: 0, py: 0,
-              editing: null, adding: false,
-              openPop(e, id) {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const keyboard = e.detail === 0;
-                  this.pop = id;
-                  this.px = keyboard ? rect.left + 24 : e.clientX;
-                  this.py = keyboard ? rect.bottom - 12 : e.clientY;
-              }
-          }"
+        x-data="transactionsPage"
         x-on:keydown.escape.window="filterOpen = false; pop = null; editing = null; adding = false">
 
         <h1 class="mb-1 font-display text-2xl font-semibold text-ink">Transactions</h1>

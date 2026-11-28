@@ -43,7 +43,7 @@ class AdvisorController extends Controller
             return response()->json(['message' => 'Enter a message first.'], 422);
         }
 
-        // Serialize requests for one user's conversation, including retries from other tabs.
+        // Serialize requests for one user's conversation across tabs.
         $lock = Cache::lock('advisor:'.$request->user()->getAuthIdentifier(), 60);
         if (! $lock->get()) {
             return response()->json(['message' => 'A reply is already being generated. Please try again shortly.'], 409);

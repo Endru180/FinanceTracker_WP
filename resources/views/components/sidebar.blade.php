@@ -13,15 +13,7 @@
     $initial = mb_strtoupper(mb_substr($user['name'], 0, 1));
 @endphp
 
-<aside x-data="{
-           light: document.documentElement.dataset.theme === 'light',
-           toggle() {
-               this.light = !this.light;
-               const theme = this.light ? 'light' : 'dark';
-               document.documentElement.dataset.theme = theme;
-               try { localStorage.setItem('finance-theme', theme); } catch (e) {}
-           }
-       }"
+<aside x-data="themeToggle"
        class="fixed left-0 top-0 flex h-screen w-60 flex-col border-r border-border bg-surface">
     <div class="px-6 py-6">
         <span class="font-display text-lg font-semibold text-ink">Mantra<span class="text-accent">.</span></span>

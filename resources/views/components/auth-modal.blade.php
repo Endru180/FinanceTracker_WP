@@ -51,17 +51,6 @@
             <button type="submit" class="{{ $submit }}">Create account</button>
         </form>
 
-        <div class="my-5 flex items-center gap-3 text-xs text-muted">
-            <span class="h-px flex-1 bg-border"></span>or<span class="h-px flex-1 bg-border"></span>
-        </div>
-
-        <form method="POST" action="{{ route('auth.google') }}">
-            @csrf
-            <button type="submit" class="w-full rounded-md border border-border px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-raised">
-                Continue with Google
-            </button>
-        </form>
-
         <p class="mt-5 text-xs text-muted">Demo only. No real account is checked or created.</p>
     </x-modal>
 </div>

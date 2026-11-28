@@ -73,13 +73,13 @@
                     <h2 class="{{ $sectionTitle }}">Categories</h2>
                     <p class="mb-5 mt-1 text-xs text-muted">The spending categories you can pick when adding a transaction.</p>
 
-                    <form method="POST" action="{{ route('categories.store') }}" class="mb-5 flex items-start gap-3">
+                    <form method="POST" action="{{ route('categories.store') }}" class="mb-5 grid grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_8rem_auto]">
                         @csrf
                         <label for="category-name" class="sr-only">New category name</label>
-                        <input id="category-name" name="name" type="text" maxlength="30" placeholder="e.g. Education" required class="{{ $input }} flex-1">
+                        <input id="category-name" name="name" type="text" maxlength="30" placeholder="e.g. Education" required class="{{ $input }} min-w-0">
 
                         <label for="category-type" class="sr-only">Category type</label>
-                        <select id="category-type" name="type" required class="{{ $input }} w-32">
+                        <select id="category-type" name="type" required class="{{ $input }}">
                             <option value="Expense">Expense</option>
                             <option value="Income">Income</option>
                         </select>
