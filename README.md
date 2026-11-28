@@ -1,4 +1,4 @@
-# Finance Tracker Project
+# Mantra (Finance Tracker)
 5th semester Web Programming project
 
 

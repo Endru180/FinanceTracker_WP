@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+Route::view('/about', 'about')->name('about');
+
 Route::post('/advisor/chat', [AdvisorController::class, 'chat'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('advisor.chat');

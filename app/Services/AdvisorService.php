@@ -16,7 +16,7 @@ class AdvisorService
             throw new HttpException(503, 'The advisor is not configured yet. Add a Groq API key on the server.');
         }
 
-        $instructions = 'You are the Finance Tracker budgeting assistant. Reply concisely in the user\'s language, using plain text. '
+        $instructions = 'You are the Mantra budgeting assistant. Reply concisely in the user\'s language, using plain text. '
             .'Help explain spending and suggest practical budgeting improvements. You cannot change any records. '
             .'Use the supplied financial summary as the source of financial facts. Never invent transactions or figures. '
             .'The summary covers only the stated month; say when data is missing. Amounts are IDR. '
