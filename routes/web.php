@@ -12,6 +12,10 @@ Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 Route::view('/about', 'about')->name('about');
 
+Route::get('/advisor/history', [AdvisorController::class, 'history'])
+    ->middleware('auth')
+    ->name('advisor.history');
+
 Route::post('/advisor/chat', [AdvisorController::class, 'chat'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('advisor.chat');

@@ -21,8 +21,8 @@
 - install composer for the project ('composer install')
 - generate artisan key ('php artisan key:generate')
 - create .env file by copy pasting .env.example file
-- configure mysql database in .env (create the database in phpmyadmin)
-- run a fresh migration for the database (php artisan migrate:fresh)
+- configure mysql/supabase database in .env (create the database in phpmyadmin)
+- run a migration for the database (php artisan migrate)
 - install npm ('npm install')
 - run vite ('npm run dev')
 - open another terminal and run artisan serve ('php artisan serve')
@@ -42,6 +42,7 @@ The dashboard advisor uses Groq's LLM API. Create an API key at https://console.
 GROQ_API_KEY=your_groq_api_key_here
 GROQ_MODEL=openai/gpt-oss-20b
 ```
+
 
 ## Initial ERD Design
 ![alt text](ERD.png)
