@@ -1,13 +1,13 @@
 @php
-$chip = 'inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1 text-xs text-ink';
-$hasFilters = $activeCategory || $activeAccountId || $search !== '';
-$option = 'flex w-full items-center justify-between px-4 py-2 text-left text-sm transition-colors hover:bg-surface';
+    $chip = 'inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1 text-xs text-ink';
+    $hasFilters = $activeCategory || $activeAccountId || $search !== '';
+    $option = 'flex w-full items-center justify-between px-4 py-2 text-left text-sm transition-colors hover:bg-surface';
 @endphp
 
 <x-layout title="Transactions">
     <main class="ml-60 px-10 py-10 pb-28"
         x-data="transactionsPage"
-        x-on:keydown.escape.window="filterOpen = false; pop = null; editing = null; adding = false">
+        x-on:keydown.escape.window="filterOpen = false; activePopupId = null; editing = null; adding = false">
 
         <h1 class="mb-1 font-display text-2xl font-semibold text-ink">Transactions</h1>
         <p class="mb-6 text-sm text-muted">Select a transaction to view or edit it.</p>
@@ -110,11 +110,11 @@ $option = 'flex w-full items-center justify-between px-4 py-2 text-left text-sm 
         @endif
 
         {{-- Small "Details" box that appears where the user clicked --}}
-        <div x-show="pop !== null" x-cloak class="fixed inset-0 z-30" @click="pop = null"></div>
-        <div x-show="pop !== null" x-cloak
+        <div x-show="activePopupId !== null" x-cloak class="fixed inset-0 z-30" @click="activePopupId = null"></div>
+        <div x-show="activePopupId !== null" x-cloak
             :style="'left:' + Math.min(px, window.innerWidth - 140) + 'px; top:' + Math.min(py + 8, window.innerHeight - 60) + 'px'"
             class="fixed z-40 rounded-md border border-border bg-surface-raised shadow-lg">
-            <button type="button" @click="editing = pop; pop = null"
+            <button type="button" @click="editing = activePopupId; activePopupId = null"
                 class="w-full px-5 py-2 text-left text-sm text-ink transition-colors hover:text-accent">
                 Details
             </button>

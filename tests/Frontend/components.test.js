@@ -118,7 +118,7 @@ test('transaction details open with mouse and keyboard positioning', () => {
     const state = transactionsPage();
     const currentTarget = { getBoundingClientRect: () => ({ left: 10, bottom: 50 }) };
     state.openPop({ currentTarget, detail: 1, clientX: 100, clientY: 200 }, 42);
-    assert.deepEqual([state.pop, state.px, state.py], [42, 100, 200]);
+    assert.deepEqual([state.activePopupId, state.px, state.py], [42, 100, 200]);
     state.openPop({ currentTarget, detail: 0 }, 43);
-    assert.deepEqual([state.pop, state.px, state.py], [43, 34, 38]);
+    assert.deepEqual([state.activePopupId, state.px, state.py], [43, 34, 38]);
 });

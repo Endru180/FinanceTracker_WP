@@ -1,14 +1,27 @@
 export default function transactionsPage() {
+
     return {
-        filterOpen: false, group: null,
-        pop: null, px: 0, py: 0,
-        editing: null, adding: false,
-        openPop(e, id) {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const keyboard = e.detail === 0;
-            this.pop = id;
-            this.px = keyboard ? rect.left + 24 : e.clientX;
-            this.py = keyboard ? rect.bottom - 12 : e.clientY;
+        filterOpen: false,
+        group: null,
+        activePopupId: null,
+        px: 0,
+        py: 0,
+        editing: null,
+        adding: false,
+
+        openPop(event, transactionId) {
+            this.activePopupId = transactionId;
+
+            if (event.detail === 0) {
+                const rect = event.currentTarget.getBoundingClientRect();
+                this.px = rect.left + 24;
+                this.py = rect.bottom - 12;
+                return;
+            }
+
+            this.px = event.clientX;
+            this.py = event.clientY;
         }
     };
+    
 }
