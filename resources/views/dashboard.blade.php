@@ -19,6 +19,7 @@
                 <x-outcome-today :spent="$spentToday" :top="$topToday" />
 
                 <div class="mb-10 grid grid-cols-3 gap-4">
+
                     {{-- This month --}}
                     <x-stat-card label="This month" :value="$fmt($spentThisMonth)">
                         @forelse ($latestThree as $t)
@@ -29,20 +30,25 @@
                         @empty
                             <p class="py-1.5 text-sm text-muted">No transactions this month.</p>
                         @endforelse
+
                         <a href="{{ route('transactions.index') }}" class="{{ $link }}">Details →</a>
                     </x-stat-card>
 
                     {{-- Top category: each category opens a popup --}}
                     <x-stat-card label="Top category" :value="$topCategories[0]['category'] ?? 'None yet'">
                         @forelse ($topCategories as $i => $c)
-                            <button type="button" @click="cat = {{ $i }}"
-                                    class="{{ $row }} w-full text-left text-ink transition-colors hover:text-accent">
+                            <button
+                                type="button"
+                                @click="cat = {{ $i }}"
+                                class="{{ $row }} w-full text-left text-ink transition-colors hover:text-accent"
+                            >
                                 <span class="truncate">{{ $c['category'] }}</span>
                                 <span class="shrink-0 text-muted">-@rupiah($c['total'])</span>
                             </button>
                         @empty
                             <p class="py-1.5 text-sm text-muted">No spending this month.</p>
                         @endforelse
+
                         <a href="{{ route('transactions.index') }}" class="{{ $link }}">Details →</a>
                     </x-stat-card>
 
@@ -54,11 +60,13 @@
                                 <span class="shrink-0 text-muted">@rupiah($a['balance'])</span>
                             </div>
                         @endforeach
+
                         <a href="{{ route('profile') }}" class="{{ $link }}">Add +</a>
                     </x-stat-card>
                 </div>
 
                 <h3 class="mb-3 text-sm font-medium text-accent">Recent transactions</h3>
+
                 <div class="border-t border-border">
                     @forelse (array_slice($transactions, 0, 5) as $t)
                         <a href="{{ route('transactions.index') }}" class="group flex items-center justify-between border-b border-border py-3">
@@ -66,6 +74,7 @@
                                 <p class="text-sm text-ink transition-colors group-hover:text-accent">{{ $t['name'] }}</p>
                                 <p class="text-xs text-muted">{{ $t['category'] }}</p>
                             </div>
+
                             <p class="font-display text-sm text-ink">-@rupiah($t['amount'])</p>
                         </a>
                     @empty
@@ -84,6 +93,7 @@
         @foreach ($topCategories as $i => $c)
             <x-modal :show="'cat === '.$i" close="cat = null" :title="$c['category']" max="max-w-md">
                 <p class="mb-3 text-xs text-muted">Latest transactions</p>
+
                 <div class="border-t border-border">
                     @foreach ($latestByCategory[$c['category']] as $t)
                         <div class="flex items-center justify-between border-b border-border py-3">
@@ -91,10 +101,12 @@
                                 <p class="text-sm text-ink">{{ $t['name'] }}</p>
                                 <p class="text-xs text-muted">@fdate($t['date'])</p>
                             </div>
+
                             <p class="font-display text-sm text-ink">-@rupiah($t['amount'])</p>
                         </div>
                     @endforeach
                 </div>
+
                 <a href="{{ route('transactions.index', ['category' => $c['category']]) }}" class="mt-4 inline-block text-xs text-accent hover:underline">Details →</a>
             </x-modal>
         @endforeach

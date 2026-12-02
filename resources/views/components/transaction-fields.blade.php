@@ -1,4 +1,5 @@
 @props(['tx' => null, 'prefix', 'categories', 'accounts'])
+
 @php
     $v = $tx ?? [
         'name' => '',
@@ -15,7 +16,14 @@
 <div class="space-y-5">
     <div>
         <label for="{{ $prefix }}-name" class="{{ $label }}">Name</label>
-        <input id="{{ $prefix }}-name" name="name" type="text" placeholder="e.g. Lunch at Warteg" value="{{ $v['name'] }}" class="{{ $input }}">
+        <input
+            id="{{ $prefix }}-name"
+            name="name"
+            type="text"
+            placeholder="e.g. Lunch at Warteg"
+            value="{{ $v['name'] }}"
+            class="{{ $input }}"
+        >
     </div>
 
     <div>
@@ -25,14 +33,23 @@
 
     <div>
         <label for="{{ $prefix }}-amount" class="{{ $label }}">Amount (Rp)</label>
-        <input id="{{ $prefix }}-amount" name="amount" type="number" min="1" placeholder="0" value="{{ $v['amount'] }}" required class="{{ $input }}">
+        <input
+            id="{{ $prefix }}-amount"
+            name="amount"
+            type="number"
+            min="1"
+            placeholder="0"
+            value="{{ $v['amount'] }}"
+            required
+            class="{{ $input }}"
+        >
     </div>
 
     <div>
         <label for="{{ $prefix }}-category" class="{{ $label }}">Category</label>
         <select id="{{ $prefix }}-category" name="category" class="{{ $input }}">
             @foreach ($categories as $category)
-            <option value="{{ $category }}" @selected($v['category']===$category)>{{ $category }}</option>
+                <option value="{{ $category }}" @selected($v['category']===$category)>{{ $category }}</option>
             @endforeach
         </select>
     </div>
@@ -41,9 +58,9 @@
         <label for="{{ $prefix }}-account" class="{{ $label }}">Account</label>
         <select id="{{ $prefix }}-account" name="account_id" class="{{ $input }}">
             @foreach ($accounts as $account)
-            <option value="{{ $account['id'] }}" @selected($v['account_id']===$account['id'])>
-                {{ $account['name'] }} (@rupiah($account['balance']))
-            </option>
+                <option value="{{ $account['id'] }}" @selected($v['account_id']===$account['id'])>
+                    {{ $account['name'] }} (@rupiah($account['balance']))
+                </option>
             @endforeach
         </select>
     </div>

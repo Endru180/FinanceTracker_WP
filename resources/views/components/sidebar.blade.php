@@ -1,4 +1,5 @@
 @inject('store', 'App\Services\FinanceStore')
+
 @php
     $user = $store->profile();
     $items = [
@@ -13,8 +14,10 @@
     $initial = mb_strtoupper(mb_substr($user['name'], 0, 1));
 @endphp
 
-<aside x-data="themeToggle"
-       class="fixed left-0 top-0 flex h-screen w-60 flex-col border-r border-border bg-surface">
+<aside
+    x-data="themeToggle"
+    class="fixed left-0 top-0 flex h-screen w-60 flex-col border-r border-border bg-surface"
+>
     <div class="px-6 py-6">
         <span class="font-display text-lg font-semibold text-ink">Mantra<span class="text-accent">.</span></span>
     </div>
@@ -22,8 +25,13 @@
     <nav class="flex-1 px-3">
         @foreach ($items as $item)
             @php $active = request()->routeIs($item['match']); @endphp
-            <a href="{{ route($item['route']) }}" @if ($active) aria-current="page" @endif
-               class="mb-1 flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors {{ $active ? 'bg-surface-raised text-accent' : 'text-muted hover:bg-surface-raised hover:text-ink' }}">
+            <a
+                href="{{ route($item['route']) }}"
+                @if ($active)
+                aria-current="page"
+                @endif
+                class="mb-1 flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors {{ $active ? 'bg-surface-raised text-accent' : 'text-muted hover:bg-surface-raised hover:text-ink' }}"
+            >
                 <span class="text-base">{{ $item['icon'] }}</span>
                 {{ $item['label'] }}
             </a>
@@ -31,8 +39,11 @@
     </nav>
 
     <div class="border-t border-border p-3">
-        <button type="button" @click="toggle()"
-                class="mb-1 flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-surface-raised hover:text-ink">
+        <button
+            type="button"
+            @click="toggle()"
+            class="mb-1 flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-surface-raised hover:text-ink"
+        >
             <span class="text-base" aria-hidden="true" x-text="light ? '☾' : '☀'"></span>
             <span x-text="light ? 'Dark mode' : 'Light mode'"></span>
         </button>

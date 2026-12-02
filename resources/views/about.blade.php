@@ -19,6 +19,7 @@
         </p>
 
         <h2 class="mb-3 text-sm font-medium text-accent">What does Mantra stand for?</h2>
+
         <div class="mb-10 grid max-w-3xl gap-3 sm:grid-cols-2">
             @foreach ($pillars as [$letter, $name, $desc])
                 <div class="flex items-start gap-4 rounded-md border border-border bg-surface p-4">
@@ -32,6 +33,7 @@
         </div>
 
         <h2 class="mb-3 text-sm font-medium text-accent">Team</h2>
+
         <ul class="max-w-3xl border-t border-border">
             @foreach ($members as $member)
                 <li class="border-b border-border py-3 text-sm text-ink">{{ $member }}</li>

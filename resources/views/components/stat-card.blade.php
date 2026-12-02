@@ -1,4 +1,5 @@
 @props(['label', 'value'])
+
 <div class="relative h-20">
     <div class="group absolute inset-x-0 top-0 rounded-md border border-border bg-surface px-4 py-4 transition-colors hover:z-20 hover:border-accent focus-within:z-20 focus-within:border-accent">
         <p class="mb-1 text-xs text-muted">{{ $label }}</p>

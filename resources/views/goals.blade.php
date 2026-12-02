@@ -13,14 +13,14 @@
     <main class="ml-60 px-10 py-10" x-data="{ open: null }" x-on:keydown.escape.window="open = null">
 
         @if ($viewAll)
-            <a href="{{ route('goals.index') }}" aria-label="Back to goals"
-               class="mb-6 flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted transition-colors hover:border-accent hover:text-ink">&lt;</a>
+            <a href="{{ route('goals.index') }}" aria-label="Back to goals" class="mb-6 flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted transition-colors hover:border-accent hover:text-ink">&lt;</a>
             <h1 class="mb-1 font-display text-2xl font-semibold text-ink">Category goals</h1>
             <p class="mb-8 text-sm text-muted">Select a category to set its goal and reminders.</p>
         @else
             <h1 class="mb-8 font-display text-2xl font-semibold text-ink">Goals</h1>
 
             <h2 class="mb-3 text-sm font-medium text-accent">Budget reminder</h2>
+
             <div class="mb-10 max-w-md">
                 <x-gauge :spent="$spentThisMonth" :goal="$overallGoal" />
             </div>
@@ -38,15 +38,16 @@
                             <p class="text-sm text-ink transition-colors group-hover:text-accent">{{ $row['category'] }}</p>
                             <p class="text-xs text-muted">@rupiah($row['spent']) spent this month</p>
                         </div>
+
                         <div class="text-right">
                             <p class="font-display text-sm text-accent">@rupiah($goalAmount)</p>
                             <p class="text-xs text-muted">Goal</p>
                         </div>
                     </div>
+
                     @if ($goalAmount > 0)
                         <div class="mt-2 h-1 rounded-full bg-surface-raised">
-                            <div class="h-1 rounded-full {{ $row['spent'] > $goalAmount ? 'bg-danger' : 'bg-accent' }}"
-                                 style="width: {{ round(min($row['spent'] / $goalAmount, 1) * 100, 1) }}%"></div>
+                            <div class="h-1 rounded-full {{ $row['spent'] > $goalAmount ? 'bg-danger' : 'bg-accent' }}" style="width: {{ round(min($row['spent'] / $goalAmount, 1) * 100, 1) }}%"></div>
                         </div>
                     @endif
                 </button>
@@ -64,14 +65,25 @@
             <x-modal show="open === -1" close="open = null" title="Overall goal" max="max-w-xl">
                 <form method="POST" action="{{ route('goals.overall') }}" class="space-y-4">
                     @csrf
+
                     <section class="rounded-md border border-border bg-bg p-4">
                         <h3 class="text-sm font-medium text-ink">Goal</h3>
                         <p class="mb-3 mt-1 text-xs text-muted">The most you plan to spend across all categories this month.</p>
                         <label for="overall-amount" class="sr-only">Goal amount in Rp</label>
-                        <input id="overall-amount" type="number" name="amount" min="0" placeholder="0" value="{{ $overallGoal ?: '' }}" class="{{ $input }}">
+                        <input
+                            id="overall-amount"
+                            type="number"
+                            name="amount"
+                            min="0"
+                            placeholder="0"
+                            value="{{ $overallGoal ?: '' }}"
+                            class="{{ $input }}"
+                        >
                     </section>
+
                     <div class="flex justify-end gap-3 pt-2">
                         <button type="button" @click="open = null" class="{{ $cancel }}">Cancel</button>
+
                         <button type="submit" class="{{ $save }}">Save</button>
                     </div>
                 </form>
@@ -82,9 +94,14 @@
         @foreach ($rows as $i => $row)
             @php $r = $row['goal']['reminders']; @endphp
             <x-modal :show="'open === '.$i" close="open = null" :title="$row['category'].' goal'" max="max-w-xl">
-                <form method="POST" action="{{ route('goals.category') }}" class="space-y-4"
-                      x-data="{ amount: @js($row['goal']['amount'] ?: ''), custom: @js((bool) $r['custom_enabled']) }">
+                <form
+                    method="POST"
+                    action="{{ route('goals.category') }}"
+                    class="space-y-4"
+                    x-data="{ amount: @js($row['goal']['amount'] ?: ''), custom: @js((bool) $r['custom_enabled']) }"
+                >
                     @csrf
+
                     <input type="hidden" name="category" value="{{ $row['category'] }}">
 
                     <section class="rounded-md border border-border bg-bg p-4">
@@ -105,8 +122,7 @@
                                         <input type="checkbox" name="reminders[{{ $preset[0] }}]" value="1" @checked($r[$preset[0]]) class="h-4 w-4 accent-accent">
                                         {{ $preset[1] }}
                                     </span>
-                                    <span class="text-xs text-muted"
-                                          x-text="amount > 0 ? 'Rp ' + Math.round(amount * {{ $preset[2] }} / 100).toLocaleString('id-ID') : ''"></span>
+                                    <span class="text-xs text-muted" x-text="amount > 0 ? 'Rp ' + Math.round(amount * {{ $preset[2] }} / 100).toLocaleString('id-ID') : ''"></span>
                                 </label>
                             @endforeach
 
@@ -116,9 +132,17 @@
                                     Custom
                                 </label>
                                 <div class="flex items-center gap-2">
-                                    <input type="number" name="reminders[custom_percent]" min="1" max="100" placeholder="60"
-                                           value="{{ $r['custom_percent'] }}" :disabled="!custom" aria-label="Custom reminder percentage"
-                                           class="w-20 rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-ink focus:border-accent focus:outline-none disabled:opacity-40">
+                                    <input
+                                        type="number"
+                                        name="reminders[custom_percent]"
+                                        min="1"
+                                        max="100"
+                                        placeholder="60"
+                                        value="{{ $r['custom_percent'] }}"
+                                        :disabled="!custom"
+                                        aria-label="Custom reminder percentage"
+                                        class="w-20 rounded-md border border-border bg-surface px-2 py-1.5 text-sm text-ink focus:border-accent focus:outline-none disabled:opacity-40"
+                                    >
                                     <span class="text-muted">% of the budget</span>
                                 </div>
                             </div>
@@ -127,6 +151,7 @@
 
                     <div class="flex justify-end gap-3 pt-2">
                         <button type="button" @click="open = null" class="{{ $cancel }}">Cancel</button>
+
                         <button type="submit" class="{{ $save }}">Save</button>
                     </div>
                 </form>

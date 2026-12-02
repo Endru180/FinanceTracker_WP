@@ -19,12 +19,15 @@
                 <section class="{{ $section }}">
                     <h2 class="{{ $sectionTitle }}">Name</h2>
                     <p class="mb-5 mt-1 text-xs text-muted">Shown in the greeting on your dashboard.</p>
+
                     <form method="POST" action="{{ route('profile.name') }}" class="flex items-end gap-3">
                         @csrf
+
                         <div class="flex-1">
                             <label for="profile-name" class="{{ $label }}">Your name</label>
                             <input id="profile-name" name="name" type="text" value="{{ $user['name'] }}" maxlength="60" required class="{{ $input }}">
                         </div>
+
                         <button type="submit" class="{{ $primary }}">Save</button>
                     </form>
                 </section>
@@ -33,13 +36,16 @@
                 <section class="{{ $section }}">
                     <h2 class="{{ $sectionTitle }}">Login</h2>
                     <p class="mb-5 mt-1 text-xs text-muted">How you sign in to this app.</p>
+
                     <div class="flex items-center justify-between gap-4">
                         <div class="min-w-0">
                             <p class="text-sm text-ink">{{ $user['method'] === 'google' ? 'Google account' : 'Email account' }}</p>
                             <p class="truncate text-xs text-muted">{{ $user['email'] }}</p>
                         </div>
+
                         <form method="POST" action="{{ route('auth.logout') }}">
                             @csrf
+
                             <button type="submit" class="{{ $secondary }}">Log out</button>
                         </form>
                     </div>
@@ -52,16 +58,22 @@
                             <h2 class="{{ $sectionTitle }}">Payment accounts</h2>
                             <p class="mt-1 text-xs text-muted">Your wallets and bank accounts. They show on the dashboard and when you add a transaction.</p>
                         </div>
+
                         <button type="button" @click="modal = 0" class="shrink-0 {{ $secondary }}">Add account</button>
                     </div>
 
                     <div class="border-t border-border">
                         @foreach ($accounts as $a)
-                            <button type="button" @click="modal = {{ $a['id'] }}" class="group flex w-full items-center justify-between border-b border-border py-3 text-left">
+                            <button
+                                type="button"
+                                @click="modal = {{ $a['id'] }}"
+                                class="group flex w-full items-center justify-between border-b border-border py-3 text-left"
+                            >
                                 <div>
                                     <p class="text-sm text-ink transition-colors group-hover:text-accent">{{ $a['name'] }}</p>
                                     <p class="text-xs text-muted">{{ $a['type'] }}</p>
                                 </div>
+
                                 <p class="font-display text-sm text-ink">@rupiah($a['balance'])</p>
                             </button>
                         @endforeach
@@ -73,10 +85,23 @@
                     <h2 class="{{ $sectionTitle }}">Categories</h2>
                     <p class="mb-5 mt-1 text-xs text-muted">The spending categories you can pick when adding a transaction.</p>
 
-                    <form method="POST" action="{{ route('categories.store') }}" class="mb-5 grid grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_8rem_auto]">
+                    <form
+                        method="POST"
+                        action="{{ route('categories.store') }}"
+                        class="mb-5 grid grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_8rem_auto]"
+                    >
                         @csrf
+
                         <label for="category-name" class="sr-only">New category name</label>
-                        <input id="category-name" name="name" type="text" maxlength="30" placeholder="e.g. Education" required class="{{ $input }} min-w-0">
+                        <input
+                            id="category-name"
+                            name="name"
+                            type="text"
+                            maxlength="30"
+                            placeholder="e.g. Education"
+                            required
+                            class="{{ $input }} min-w-0"
+                        >
 
                         <label for="category-type" class="sr-only">Category type</label>
                         <select id="category-type" name="type" required class="{{ $input }}">
@@ -94,11 +119,17 @@
                                     <p class="text-sm text-ink">{{ $row['name'] }}</p>
                                     <p class="text-xs text-muted">{{ $row['count'] === 0 ? 'No transactions' : $row['count'].' transaction'.($row['count'] === 1 ? '' : 's') }}</p>
                                 </div>
+
                                 <form method="POST" action="{{ route('categories.destroy') }}">
                                     @csrf
+
                                     <input type="hidden" name="name" value="{{ $row['name'] }}">
-                                    <button type="submit" @disabled(! $row['can_delete']) aria-label="Delete {{ $row['name'] }}"
-                                            class="rounded-md border border-border px-4 py-2 text-sm font-medium text-muted transition-colors disabled:cursor-not-allowed disabled:opacity-40 enabled:hover:border-danger enabled:hover:text-danger">
+                                    <button
+                                        type="submit"
+                                        @disabled(! $row['can_delete'])
+                                        aria-label="Delete {{ $row['name'] }}"
+                                        class="rounded-md border border-border px-4 py-2 text-sm font-medium text-muted transition-colors disabled:cursor-not-allowed disabled:opacity-40 enabled:hover:border-danger enabled:hover:text-danger"
+                                    >
                                         Delete
                                     </button>
                                 </form>
@@ -121,15 +152,18 @@
         </div>
 
         @if ($user['signed_in'])
+
             {{-- Add account box (modal = 0) --}}
             <x-modal show="modal === 0" close="modal = null" title="Add account">
                 <form method="POST" action="{{ route('accounts.store') }}">
                     @csrf
+
                     <div class="space-y-5">
                         <div>
                             <label for="new-account-name" class="{{ $label }}">Account name</label>
                             <input id="new-account-name" name="name" type="text" placeholder="e.g. Bank Mandiri" required class="{{ $input }}">
                         </div>
+
                         <div>
                             <label for="new-account-type" class="{{ $label }}">Type</label>
                             <select id="new-account-type" name="type" class="{{ $input }}">
@@ -138,13 +172,16 @@
                                 @endforeach
                             </select>
                         </div>
+
                         <div>
                             <label for="new-account-balance" class="{{ $label }}">Starting balance (Rp)</label>
                             <input id="new-account-balance" name="balance" type="number" placeholder="0" required class="{{ $input }}">
                         </div>
                     </div>
+
                     <div class="mt-8 flex justify-end gap-3">
                         <button type="button" @click="modal = null" class="{{ $secondary }}">Cancel</button>
+
                         <button type="submit" class="{{ $primary }}">Add</button>
                     </div>
                 </form>
@@ -156,11 +193,13 @@
                 <x-modal :show="'modal === '.$a['id']" close="modal = null" title="Edit account">
                     <form method="POST" action="{{ route('accounts.update', $a['id']) }}">
                         @csrf
+
                         <div class="space-y-5">
                             <div>
                                 <label for="account-name-{{ $a['id'] }}" class="{{ $label }}">Account name</label>
                                 <input id="account-name-{{ $a['id'] }}" name="name" type="text" value="{{ $a['name'] }}" required class="{{ $input }}">
                             </div>
+
                             <div>
                                 <label for="account-type-{{ $a['id'] }}" class="{{ $label }}">Type</label>
                                 <select id="account-type-{{ $a['id'] }}" name="type" class="{{ $input }}">
@@ -169,6 +208,7 @@
                                     @endforeach
                                 </select>
                             </div>
+
                             <div>
                                 <label for="account-balance-{{ $a['id'] }}" class="{{ $label }}">Balance (Rp)</label>
                                 <input id="account-balance-{{ $a['id'] }}" name="balance" type="number" value="{{ $a['balance'] }}" required class="{{ $input }}">
@@ -187,6 +227,7 @@
 
                         <div class="mt-8 flex justify-end gap-3">
                             <button type="submit" formaction="{{ route('accounts.destroy', $a['id']) }}" formnovalidate @disabled(! $canDelete) class="{{ $dangerButton }}">Delete</button>
+
                             <button type="submit" class="{{ $primary }}">Done</button>
                         </div>
                     </form>

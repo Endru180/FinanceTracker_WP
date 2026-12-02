@@ -10,8 +10,11 @@
                 @rupiah($reminder['spent']) spent of @rupiah($reminder['goal']).
             </p>
             <div class="mt-8 flex justify-end">
-                <button type="button" @click="open = false"
-                        class="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90">
+                <button
+                    type="button"
+                    @click="open = false"
+                    class="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+                >
                     Got it
                 </button>
             </div>

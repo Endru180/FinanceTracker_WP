@@ -1,4 +1,5 @@
 @props(['spent', 'top'])
+
 @php
     $colors = ['accent', 'ink', 'muted'];
     $segments = [];
@@ -23,16 +24,36 @@
             <p class="mt-3 font-display text-4xl font-semibold text-ink">@rupiah($spent)</p>
         </div>
 
-        <svg width="{{ $size }}" height="{{ $size }}" viewBox="0 0 {{ $size }} {{ $size }}" class="shrink-0" role="img" aria-label="Spending today by category">
+        <svg
+            width="{{ $size }}"
+            height="{{ $size }}"
+            viewBox="0 0 {{ $size }} {{ $size }}"
+            class="shrink-0"
+            role="img"
+            aria-label="Spending today by category"
+        >
             <g transform="rotate(-90 {{ $center }} {{ $center }})">
-                <circle cx="{{ $center }}" cy="{{ $center }}" r="{{ $radius }}" fill="none" stroke-width="{{ $thickness }}" style="stroke: rgb(var(--surface-raised))" />
+                <circle
+                    cx="{{ $center }}"
+                    cy="{{ $center }}"
+                    r="{{ $radius }}"
+                    fill="none"
+                    stroke-width="{{ $thickness }}"
+                    style="stroke: rgb(var(--surface-raised))"
+                />
                 @if ($total > 0)
                     @foreach ($segments as $segment)
                         @php $length = $segment['value'] / $total * $circumference; @endphp
-                        <circle cx="{{ $center }}" cy="{{ $center }}" r="{{ $radius }}" fill="none" stroke-width="{{ $thickness }}"
-                                stroke-dasharray="{{ round($length, 2) }} {{ round($circumference - $length, 2) }}"
-                                stroke-dashoffset="{{ round(-$offset, 2) }}"
-                                style="stroke: rgb(var(--{{ $segment['color'] }}))" />
+                        <circle
+                            cx="{{ $center }}"
+                            cy="{{ $center }}"
+                            r="{{ $radius }}"
+                            fill="none"
+                            stroke-width="{{ $thickness }}"
+                            stroke-dasharray="{{ round($length, 2) }} {{ round($circumference - $length, 2) }}"
+                            stroke-dashoffset="{{ round(-$offset, 2) }}"
+                            style="stroke: rgb(var(--{{ $segment['color'] }}))"
+                        />
                         @php $offset += $length; @endphp
                     @endforeach
                 @endif
