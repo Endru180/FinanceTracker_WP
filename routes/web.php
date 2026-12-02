@@ -8,7 +8,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+Route::view('/login', 'auth.login')->middleware('guest')->name('login');
+Route::get('/', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 
 Route::view('/about', 'about')->name('about');
 
@@ -55,7 +58,7 @@ Route::controller(AuthController::class)
     ->prefix('auth')
     ->name('auth.')
     ->group(function () {
-        Route::post('/login', 'login')->name('login');
+        Route::post('/login', 'login')->middleware('throttle:5,1')->name('login');
         Route::post('/signup', 'signup')->name('signup');
         Route::post('/google', 'google')->name('google');
         Route::post('/logout', 'logout')->name('logout');
