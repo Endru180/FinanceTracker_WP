@@ -13,6 +13,10 @@ Route::get('/', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
+Route::view('/register', 'auth.register')
+    ->middleware('guest')
+    ->name('register');
+
 Route::view('/about', 'about')->name('about');
 
 Route::get('/advisor/history', [AdvisorController::class, 'history'])

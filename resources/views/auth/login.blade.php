@@ -59,13 +59,12 @@
                     <div class="mt-5 border-t border-border pt-4 text-center">
                         <p class="text-sm text-muted">
                             Don't have an account?
-                            <button
-                                type="button"
-                                @click="$dispatch('open-auth');"
+                            <a
+                                href="{{ route('register') }}"
                                 class="font-medium text-accent hover:underline"
                             >
                                 Create account
-                            </button>
+                            </a>
                         </p>
                     </div>
                 </section>
