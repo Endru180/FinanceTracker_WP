@@ -25,7 +25,6 @@
             {{ $slot }}
         </div>
 
-        <x-auth-modal />
         <x-reminder-popup />
         <x-toast />
     </body>

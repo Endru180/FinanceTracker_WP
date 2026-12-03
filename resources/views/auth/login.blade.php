@@ -69,7 +69,6 @@
                     </div>
                 </section>
 
-                <a href="{{ route('dashboard') }}" class="mt-4 inline-block text-xs text-accent hover:underline">← Back to dashboard</a>
             </div>
         </main>
     </body>

@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/login', 'auth.login')->middleware('guest')->name('login');
 Route::get('/', [DashboardController::class, 'index'])
-    ->middleware('auth')
     ->name('dashboard');
 
 Route::view('/register', 'auth.register')

@@ -142,12 +142,6 @@
                     </p>
                 </section>
 
-            @else
-                <section class="rounded-md border border-border bg-surface p-6">
-                    <h2 class="{{ $sectionTitle }}">You are not logged in</h2>
-                    <p class="mt-1 text-sm text-muted">Log in to manage your name and payment accounts.</p>
-                    <button type="button" @click="$dispatch('open-auth')" class="{{ $primary }} mt-5">Log in</button>
-                </section>
             @endif
         </div>
 

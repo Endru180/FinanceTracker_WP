@@ -13,9 +13,8 @@ class ProfileController extends Controller
     {
         $user = $store->profile();
 
-        // Visiting the profile while logged out opens the login box right away
         if (! $user['signed_in']) {
-            session()->now('open_auth', true);
+            return redirect()->route('login');
         }
 
         return view('profile', [

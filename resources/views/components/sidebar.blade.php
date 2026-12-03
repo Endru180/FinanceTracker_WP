@@ -57,13 +57,9 @@
                 </span>
             </a>
         @else
-            <button type="button" @click="$dispatch('open-auth')" aria-haspopup="dialog" class="{{ $profileClass }}">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border font-display text-sm text-accent">{{ $initial }}</span>
-                <span class="min-w-0">
-                    <span class="block truncate text-sm text-ink">{{ $user['name'] }}</span>
-                    <span class="block truncate text-xs text-muted">Not logged in</span>
-                </span>
-            </button>
+            <a href="{{ route('login') }}" class="flex w-full items-center justify-center rounded-md bg-accent px-3 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90">
+                Login / Register
+            </a>
         @endif
     </div>
 </aside>

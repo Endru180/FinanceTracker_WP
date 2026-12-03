@@ -199,7 +199,8 @@ class FinanceStore
         );
     }
 
-    /** Aggregate only the signed-in user's data; omit account names and transaction details. */
+    
+
     public function advisorSummary(): array
     {
         $month = $this->ownTransactions()
@@ -224,6 +225,7 @@ class FinanceStore
                 ])->values()->all(),
         ];
     }
+    
 
     /** Returns a reminder when the new transaction pushes a goal past one of its reminder points. */
     public function addTransaction(array $data): ?array

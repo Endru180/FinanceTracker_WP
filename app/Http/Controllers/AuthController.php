@@ -19,7 +19,7 @@ class AuthController extends Controller
         ]);
 
         if (! Auth::attempt($data)) {
-            return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+            return back()->withErrors(['email' => 'The email or password is incorrect.'])->onlyInput('email');
         }
 
         return $this->startSession($request);
@@ -46,7 +46,7 @@ class AuthController extends Controller
 
     public function google()
     {
-        return back()->withErrors(['error' => 'Login lewat Google belum tersedia.']);
+        return back()->withErrors(['error' => 'Sign in with Google is not available yet.']);
     }
 
     public function logout(Request $request)
@@ -62,6 +62,6 @@ class AuthController extends Controller
     {
         $request->session()->regenerate();
 
-        return redirect()->route('profile');
+        return redirect()->route('dashboard');
     }
 }

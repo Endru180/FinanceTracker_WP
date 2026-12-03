@@ -11,9 +11,11 @@
         <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-8">
             <div class="min-w-0">
                 <h2 class="mb-1 font-display text-3xl font-semibold text-ink">
-                    {{ $greeting }}, <span class="text-accent">{{ $user['name'] }}</span>
+                    {{ $greeting }}@if ($user['signed_in']), <span class="text-accent">{{ $user['name'] }}</span>@endif
                 </h2>
-                <p class="mb-3 text-sm text-muted">Here is your balance for this month</p>
+                <p class="mb-3 text-sm text-muted">
+                    {{ $user['signed_in'] ? 'Your current balance across all accounts.' : 'Log in or create an account to start tracking your finances.' }}
+                </p>
                 <h1 class="mb-10 font-display text-5xl font-semibold text-ink">@rupiah($totalBalance)</h1>
 
                 <x-outcome-today :spent="$spentToday" :top="$topToday" />

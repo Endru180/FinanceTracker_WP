@@ -7,6 +7,7 @@
     })"
     class="flex h-full flex-col rounded-md border border-border bg-surface"
 >
+
     <header class="border-b border-border px-5 py-4">
         <h2 class="font-display text-base font-semibold text-accent">
             Advisor
@@ -16,6 +17,7 @@
             Ask about your spending.
         </p>
     </header>
+
 
     <!-- Chat Messages  -->
     <div x-ref="list" aria-live="polite" class="flex-1 space-y-3 overflow-y-auto px-5 py-5">
@@ -29,9 +31,12 @@
             Load older messages
         </button>
 
+
         <p x-show="historyLoading" role="status" class="text-sm text-muted">
             Loading chat history...
         </p>
+
+
         <button
             type="button"
             x-show="!historyReady && !historyLoading && @js(auth()->check())"
@@ -41,9 +46,15 @@
             Retry loading history
         </button>
 
+
         <p x-show="messages.length === 0 && !historyLoading" class="text-sm text-muted">
-            Ask how your spending compares with your budget, or where you could save this month. Sign in to chat.
+            @auth
+                Ask how your spending compares with your budget, or where you could save this month.
+            @else
+                <a href="{{ route('login') }}" class="text-accent hover:underline">Log in or create an account</a> to chat about your spending and budget.
+            @endauth
         </p>
+
 
         <template x-for="m in messages" :key="m.id">
             <div class="flex" :class="m.role === 'user' ? 'justify-end' : 'justify-start'">
@@ -54,12 +65,15 @@
             </div>
         </template>
 
+
         <p x-show="loading" role="status" class="text-sm text-muted">
             Advisor is thinking...
         </p>
     </div>
 
+
     <p x-show="error" x-text="error" role="alert" class="px-4 py-2 text-sm text-ink"></p>
+
 
     <form @submit.prevent="send()" class="flex items-end gap-2 border-t border-border p-4">
         <textarea
@@ -83,4 +97,6 @@
             Send
         </button>
     </form>
+
+    
 </section>
