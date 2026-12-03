@@ -20,7 +20,7 @@
 <section class="mb-10 rounded-md border border-border bg-surface p-6">
     <div class="flex items-start justify-between gap-6">
         <div>
-            <h3 class="text-sm font-medium text-accent">Outcome today</h3>
+            <h3 class="text-sm font-medium text-accent">Expenses today</h3>
             <p class="mt-3 font-display text-4xl font-semibold text-ink">@rupiah($spent)</p>
         </div>
 

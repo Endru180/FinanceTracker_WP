@@ -122,9 +122,16 @@ class FinanceStore
         return null;
     }
 
-    public function categories(): array
+    public function categories(?string $type = null): array
     {
-        return Category::orderBy('category_name')->pluck('category_name')->all();
+        return Category::when($type, fn ($query) => $query->where('type', $type))
+            ->orderBy('category_name')->pluck('category_name')->all();
+    }
+
+    public function categoryGroups(): array
+    {
+        return Category::orderBy('category_name')->get()
+            ->groupBy('type')->map(fn ($categories) => $categories->pluck('category_name')->all())->all();
     }
 
     public function categoryCount(string $name): int
@@ -305,6 +312,11 @@ class FinanceStore
         return array_sum(array_column($transactions, 'amount'));
     }
 
+    public static function ofType(array $transactions, string $type): array
+    {
+        return array_values(array_filter($transactions, fn ($transaction) => $transaction['type'] === $type));
+    }
+
     /** Returns [['category' => ..., 'total' => ...], ...] from the biggest total to the smallest. */
     public static function totalsByCategory(array $transactions): array
     {
@@ -348,6 +360,7 @@ class FinanceStore
             'name' => $transaction->name ?: $transaction->category->category_name,
             'description' => (string) $transaction->description,
             'category' => $transaction->category->category_name,
+            'type' => $transaction->category->type,
             'amount' => (int) round((float) $transaction->transaction_amount),
             'account_id' => $transaction->account_id,
             'date' => $transaction->transaction_date->toDateString(),
@@ -385,6 +398,10 @@ class FinanceStore
 
     private function reminderFor(array $transaction): ?array
     {
+        if ($transaction['type'] !== 'Expense') {
+            return null;
+        }
+
         $categoryId = $this->categoryId($transaction['category']);
         $goal = $this->goalFor($categoryId);
 

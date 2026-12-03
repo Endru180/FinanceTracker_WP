@@ -14,51 +14,58 @@
 
         @if ($viewAll)
             <a href="{{ route('goals.index') }}" aria-label="Back to goals" class="mb-6 flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted transition-colors hover:border-accent hover:text-ink">&lt;</a>
-            <h1 class="mb-1 font-display text-2xl font-semibold text-ink">Category goals</h1>
-            <p class="mb-8 text-sm text-muted">Select a category to set its goal and reminders.</p>
+            <h1 class="mb-1 font-display text-2xl font-semibold text-ink">Category Goals</h1>
+            <p class="mb-8 text-sm text-muted">Select an expense category to set its goal and reminders.</p>
         @else
             <h1 class="mb-8 font-display text-2xl font-semibold text-ink">Goals</h1>
-
-            <h2 class="mb-3 text-sm font-medium text-accent">Budget reminder</h2>
-
-            <div class="mb-10 max-w-md">
-                <x-gauge :spent="$spentThisMonth" :goal="$overallGoal" />
-            </div>
-
-            <h2 class="mb-3 text-sm font-medium text-accent">Goal</h2>
         @endif
 
-        {{-- Category goal list --}}
-        <div class="max-w-2xl border-t border-border">
-            @forelse ($rows as $i => $row)
-                @php $goalAmount = $row['goal']['amount']; @endphp
-                <button type="button" @click="open = {{ $i }}" class="group block w-full border-b border-border py-3 text-left">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-sm text-ink transition-colors group-hover:text-accent">{{ $row['category'] }}</p>
-                            <p class="text-xs text-muted">@rupiah($row['spent']) spent this month</p>
-                        </div>
+        <div @class(['grid items-start gap-8 xl:gap-12', 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]' => !$viewAll])>
+            @unless ($viewAll)
+                <section aria-labelledby="budget-reminder-heading">
+                    <h2 id="budget-reminder-heading" class="mb-3 text-sm font-medium text-accent">Overall Budget Goal</h2>
+                    <x-gauge :spent="$spentThisMonth" :goal="$overallGoal" />
+                </section>
+            @endunless
 
-                        <div class="text-right">
-                            <p class="font-display text-sm text-accent">@rupiah($goalAmount)</p>
-                            <p class="text-xs text-muted">Goal</p>
-                        </div>
-                    </div>
+            <section class="min-w-0" @unless ($viewAll) aria-labelledby="category-goals-heading" @endunless>
+                @unless ($viewAll)
+                    <h2 id="category-goals-heading" class="mb-3 text-sm font-medium text-accent">Category Goals</h2>
+                @endunless
 
-                    @if ($goalAmount > 0)
-                        <div class="mt-2 h-1 rounded-full bg-surface-raised">
-                            <div class="h-1 rounded-full {{ $row['spent'] > $goalAmount ? 'bg-danger' : 'bg-accent' }}" style="width: {{ round(min($row['spent'] / $goalAmount, 1) * 100, 1) }}%"></div>
-                        </div>
-                    @endif
-                </button>
-            @empty
-                <p class="py-3 text-sm text-muted">Add a transaction to see your biggest categories here.</p>
-            @endforelse
+                {{-- Category goal list --}}
+                <div @class(['border-t border-border', 'max-w-2xl' => $viewAll])>
+                    @forelse ($rows as $i => $row)
+                        @php $goalAmount = $row['goal']['amount']; @endphp
+                        <button type="button" @click="open = {{ $i }}" class="group block w-full border-b border-border py-3 text-left">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-ink transition-colors group-hover:text-accent">{{ $row['category'] }}</p>
+                                    <p class="text-xs text-muted">@rupiah($row['spent']) spent this month</p>
+                                </div>
+
+                                <div class="text-right">
+                                    <p class="font-display text-sm text-accent">@rupiah($goalAmount)</p>
+                                    <p class="text-xs text-muted">Goal</p>
+                                </div>
+                            </div>
+
+                            @if ($goalAmount > 0)
+                                <div class="mt-2 h-1 rounded-full bg-surface-raised">
+                                    <div class="h-1 rounded-full {{ $row['spent'] > $goalAmount ? 'bg-danger' : 'bg-accent' }}" style="width: {{ round(min($row['spent'] / $goalAmount, 1) * 100, 1) }}%"></div>
+                                </div>
+                            @endif
+                        </button>
+                    @empty
+                        <p class="py-3 text-sm text-muted">{{ $viewAll ? 'Add an expense category in Profile to set a budget goal.' : 'Add an expense transaction to see your biggest spending categories here.' }}</p>
+                    @endforelse
+                </div>
+
+                @unless ($viewAll)
+                    <a href="{{ route('goals.index', ['view' => 'all']) }}" class="mt-3 inline-block text-xs text-accent hover:underline">View detail →</a>
+                @endunless
+            </section>
         </div>
-
-        @unless ($viewAll)
-            <a href="{{ route('goals.index', ['view' => 'all']) }}" class="mt-3 inline-block text-xs text-accent hover:underline">View detail →</a>
-        @endunless
 
         {{-- Overall goal box (opened by the Goal button under the gauge) --}}
         @unless ($viewAll)

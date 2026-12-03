@@ -1,4 +1,4 @@
-@props(['tx' => null, 'prefix', 'categories', 'accounts'])
+@props(['tx' => null, 'prefix', 'categories', 'categoryGroups', 'accounts'])
 
 @php
     $v = $tx ?? [
@@ -48,10 +48,15 @@
     <div>
         <label for="{{ $prefix }}-category" class="{{ $label }}">Category</label>
         <select id="{{ $prefix }}-category" name="category" class="{{ $input }}">
-            @foreach ($categories as $category)
-                <option value="{{ $category }}" @selected($v['category']===$category)>{{ $category }}</option>
+            @foreach ($categoryGroups as $type => $names)
+                <optgroup label="{{ $type }}">
+                    @foreach ($names as $category)
+                        <option value="{{ $category }}" @selected($v['category']===$category)>{{ $category }}</option>
+                    @endforeach
+                </optgroup>
             @endforeach
         </select>
+        <p class="mt-1.5 text-xs text-muted">Income adds to your account balance. Expenses subtract from it.</p>
     </div>
 
     <div>

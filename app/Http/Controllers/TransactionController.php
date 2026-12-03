@@ -30,6 +30,7 @@ class TransactionController extends Controller
             'transactions' => $visible,
             'totalCount' => count($transactions),
             'categories' => $categories,
+            'categoryGroups' => $store->categoryGroups(),
             'accounts' => $accounts,
             'accountNames' => $accountNames,
             'activeCategory' => $category,

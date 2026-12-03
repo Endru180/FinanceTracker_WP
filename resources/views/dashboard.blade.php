@@ -7,6 +7,7 @@
 @endphp
 
 <x-layout title="Dashboard">
+    
     <main class="ml-60 px-10 py-10" x-data="{ cat: null }">
         <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-8">
             <div class="min-w-0">
@@ -20,24 +21,37 @@
 
                 <x-outcome-today :spent="$spentToday" :top="$topToday" />
 
-                <div class="mb-10 grid grid-cols-3 gap-4">
+                <div class="mb-10 grid grid-cols-1 gap-4 md:grid-cols-2">
 
                     {{-- This month --}}
-                    <x-stat-card label="This month" :value="$fmt($spentThisMonth)">
+                    <x-stat-card label="Expenses this month" :value="$fmt($spentThisMonth)">
                         @forelse ($latestThree as $t)
                             <div class="{{ $row }}">
                                 <span class="truncate text-ink">{{ $t['name'] }}</span>
                                 <span class="shrink-0 text-muted">-@rupiah($t['amount'])</span>
                             </div>
                         @empty
-                            <p class="py-1.5 text-sm text-muted">No transactions this month.</p>
+                            <p class="py-1.5 text-sm text-muted">No expenses this month.</p>
+                        @endforelse
+
+                        <a href="{{ route('transactions.index') }}" class="{{ $link }}">Details →</a>
+                    </x-stat-card>
+
+                    <x-stat-card label="Income this month" :value="$fmt($incomeThisMonth)">
+                        @forelse ($incomeByCategory as $category)
+                            <div class="{{ $row }}">
+                                <span class="truncate text-ink">{{ $category['category'] }}</span>
+                                <span class="shrink-0 text-muted">+@rupiah($category['total'])</span>
+                            </div>
+                        @empty
+                            <p class="py-1.5 text-sm text-muted">No income this month.</p>
                         @endforelse
 
                         <a href="{{ route('transactions.index') }}" class="{{ $link }}">Details →</a>
                     </x-stat-card>
 
                     {{-- Top category: each category opens a popup --}}
-                    <x-stat-card label="Top category" :value="$topCategories[0]['category'] ?? 'None yet'">
+                    <x-stat-card label="Top expense category" :value="$topCategories[0]['category'] ?? 'None yet'">
                         @forelse ($topCategories as $i => $c)
                             <button
                                 type="button"
@@ -74,10 +88,10 @@
                         <a href="{{ route('transactions.index') }}" class="group flex items-center justify-between border-b border-border py-3">
                             <div>
                                 <p class="text-sm text-ink transition-colors group-hover:text-accent">{{ $t['name'] }}</p>
-                                <p class="text-xs text-muted">{{ $t['category'] }}</p>
+                                <p class="text-xs text-muted">{{ $t['category'] }} · {{ $t['type'] }}</p>
                             </div>
 
-                            <p class="font-display text-sm text-ink">-@rupiah($t['amount'])</p>
+                            <p class="font-display text-sm text-ink">{{ $t['type'] === 'Income' ? '+' : '-' }}@rupiah($t['amount'])</p>
                         </a>
                     @empty
                         <p class="py-3 text-sm text-muted">No transactions yet.</p>

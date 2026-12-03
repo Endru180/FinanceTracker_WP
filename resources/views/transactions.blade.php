@@ -137,11 +137,11 @@
                     >
                         <div>
                             <p class="text-sm text-ink transition-colors group-hover:text-accent">{{ $t['name'] }}</p>
-                            <p class="text-xs text-muted">{{ $t['category'] }}</p>
+                            <p class="text-xs text-muted">{{ $t['category'] }} · {{ $t['type'] }}</p>
                         </div>
 
                         <div class="text-right">
-                            <p class="font-display text-sm text-ink">-@rupiah($t['amount'])</p>
+                            <p class="font-display text-sm text-ink">{{ $t['type'] === 'Income' ? '+' : '-' }}@rupiah($t['amount'])</p>
                             <p class="text-xs text-muted">@fdate($t['date'])</p>
                         </div>
                     </button>
@@ -172,7 +172,7 @@
                 <form method="POST" action="{{ route('transactions.update', $t['id']) }}">
                     @csrf
 
-                    <x-transaction-fields :tx="$t" :prefix="'edit'.$t['id']" :categories="$categories" :accounts="$accounts" />
+                    <x-transaction-fields :tx="$t" :prefix="'edit'.$t['id']" :categories="$categories" :category-groups="$categoryGroups" :accounts="$accounts" />
 
                     <div class="mt-8 flex justify-end gap-3">
                         <button
@@ -202,7 +202,7 @@
                 <form method="POST" action="{{ route('transactions.store') }}">
                     @csrf
 
-                    <x-transaction-fields prefix="add" :categories="$categories" :accounts="$accounts" />
+                    <x-transaction-fields prefix="add" :categories="$categories" :category-groups="$categoryGroups" :accounts="$accounts" />
 
                     <div class="mt-8 flex justify-end gap-3">
                         <button
@@ -239,6 +239,6 @@
                 <a href="{{ route('profile') }}" class="text-accent hover:underline">Profile</a>
                 sebelum bisa nyatet transaksi.
             </div>
-        @endif>
+        @endif
     </main>
 </x-layout>

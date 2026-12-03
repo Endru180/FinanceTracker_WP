@@ -12,14 +12,14 @@ class GoalController extends Controller
 
     public function index(Request $request, FinanceStore $store)
     {
-        $month = $store->monthTransactions();
+        $month = FinanceStore::ofType($store->monthTransactions(), 'Expense');
         $totals = FinanceStore::totalsByCategory($month);
         $spentByCategory = array_column($totals, 'total', 'category');
 
         // ?view=all shows every category; otherwise only the 3 biggest this month
         $viewAll = $request->query('view') === 'all';
         $names = $viewAll
-            ? $store->categories()
+            ? $store->categories('Expense')
             : array_column(array_slice($totals, 0, 3), 'category');
 
         $rows = array_map(fn ($name) => [
@@ -60,7 +60,7 @@ class GoalController extends Controller
     private function validatedCategoryGoal(Request $request, FinanceStore $store): array
     {
         return $request->validate([
-            'category' => ['required', Rule::in($store->categories())],
+            'category' => ['required', Rule::in($store->categories('Expense'))],
             'amount' => ['nullable', 'numeric', 'min:0'],
             'reminders.custom_percent' => ['nullable', 'integer', 'between:1,100', 'required_if:reminders.custom_enabled,1'],
         ], [

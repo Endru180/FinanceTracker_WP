@@ -117,7 +117,7 @@
                             <div class="flex items-center justify-between gap-4 border-b border-border py-3">
                                 <div>
                                     <p class="text-sm text-ink">{{ $row['name'] }}</p>
-                                    <p class="text-xs text-muted">{{ $row['count'] === 0 ? 'No transactions' : $row['count'].' transaction'.($row['count'] === 1 ? '' : 's') }}</p>
+                                    <p class="text-xs text-muted">{{ $row['type'] }} · {{ $row['count'] === 0 ? 'No transactions' : $row['count'].' transaction'.($row['count'] === 1 ? '' : 's') }}</p>
                                 </div>
 
                                 <form method="POST" action="{{ route('categories.destroy') }}">

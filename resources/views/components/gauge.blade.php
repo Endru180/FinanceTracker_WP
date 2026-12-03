@@ -41,9 +41,9 @@
     <button
         type="button"
         @click="open = -1"
-        class="mx-auto mt-4 block rounded-full bg-surface-raised px-10 py-3 font-display text-sm font-medium text-ink transition-colors hover:text-accent"
+        class="mx-auto mt-4 block rounded-full bg-accent px-10 py-3 font-display text-sm font-medium text-bg transition-colors hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
     >
-        Goal <span class="text-accent">@rupiah($goal)</span>
+        Goal <span>@rupiah($goal)</span>
     </button>
     <p class="mt-3 text-center text-xs text-muted">@rupiah($spent) spent this month</p>
 </div>

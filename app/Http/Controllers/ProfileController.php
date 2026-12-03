@@ -74,13 +74,15 @@ class ProfileController extends Controller
     private function categoryRows(FinanceStore $store): array
     {
         $categories = $store->categories();
+        $incomeCategories = $store->categories('Income');
         $hasMultiple = count($categories) > 1;
 
-        return array_map(function (string $name) use ($store, $hasMultiple) {
+        return array_map(function (string $name) use ($store, $hasMultiple, $incomeCategories) {
             $count = $store->categoryCount($name);
 
             return [
                 'name' => $name,
+                'type' => in_array($name, $incomeCategories, true) ? 'Income' : 'Expense',
                 'count' => $count,
                 'can_delete' => $count === 0 && $hasMultiple,
             ];

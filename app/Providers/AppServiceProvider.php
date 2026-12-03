@@ -17,6 +17,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Blade::component('layout.layout', 'layout');
+        Blade::component('layout.modal', 'modal');
 
         $this->registerFormatDirective('rupiah', 'rupiah');
         $this->registerFormatDirective('fdate', 'date');
