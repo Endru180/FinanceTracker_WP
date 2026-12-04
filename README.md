@@ -1,48 +1,50 @@
 # Mantra (Finance Tracker)
-5th semester Web Programming project
 
+5th semester Web Programming (COMP6821001) project. Mantra helps you record expenses and income, set spending goals, and ask an AI advisor about your finances.
 
-## Members : 
-- Andrew Frederick Iskandar
-- Jason Nicholas Rahardjo
-- Bryan Vincent
-- Nataniel Valen Andriko
-
-
-## Pre-requisites : 
-- PHP 8.2+ -> make sure to enable pg_mysql in php.ini
-- Composer
-- Mysql database
-- Node.JS / npm
-
-
-## Initialization Steps : 
-- clone the repo ('git clone ... ')
-- install composer for the project ('composer install')
-- generate artisan key ('php artisan key:generate')
-- create .env file by copy pasting .env.example file
-- configure mysql/supabase database in .env (create the database in phpmyadmin)
-- run a migration for the database (php artisan migrate)
-- install npm ('npm install')
-- run vite ('npm run dev')
-- open another terminal and run artisan serve ('php artisan serve')
-
+## Members
+- Andrew Frederick Iskandar/2802410264
+- Jason Nicholas Rahardjo/2802411411
+- Bryan Vincent/2802557232
+- Nataniel Valen Andriko/2802519303
 
 ## Features
-- User Expense Tracker 
-- User Income Tracker
-- AI Finance Advisor using LLM API
-- User Finance Summary Dashboard
+- Expense and income tracking
+- Spending goals with reminders (overall and per category)
+- Dashboard with monthly and daily summary
+- AI finance advisor (Groq LLM API) with saved chat history
+- Login, registration, and an About page
 
-## AI advisor setup
+## Tech stack
+Laravel 11, PostgreSQL (Supabase), Blade, Tailwind CSS, Alpine.js, Vite.
 
-The dashboard advisor uses Groq's LLM API. Create an API key at https://console.groq.com/keys and replace the placeholder in your local `.env` file:
+## Requirements
+- PHP 8.2+ with these extensions enabled in `php.ini`: `pdo_pgsql`, `pgsql`, `curl`, `mbstring`, `openssl`
+- Composer
+- Node.js and npm
+- A PostgreSQL database (we use a shared Supabase project)
 
+## Setup
+1. Clone the repo and enter the folder.
+2. `composer install`
+3. `npm install`
+4. Copy `.env.example` to `.env`, then `php artisan key:generate`
+5. Fill in the database values in `.env`. Ask a teammate privately for the shared Supabase credentials.
+6. Add your own `GROQ_API_KEY` (create one at https://console.groq.com/keys).
+7. `php artisan migrate` (the shared database is already migrated, so this normally does nothing)
+8. In one terminal: `npm run dev`. In another: `php artisan serve`
+9. Open http://127.0.0.1:8000
+
+### Important
+- Never commit `.env`. It contains the database password and API keys.
+- Never run `php artisan migrate:fresh` against the shared database. It deletes everyone's data.
+
+## Tests
+Tests run on an in-memory SQLite database (set in `phpunit.xml`), so they never touch Supabase.
 ```
-GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=openai/gpt-oss-20b
+npm run build
+php artisan test
 ```
 
-
-## Initial ERD Design
-![alt text](ERD.png)
+## ERD
+![ERD](ERD.png)
