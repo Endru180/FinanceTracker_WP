@@ -65,7 +65,7 @@ Route::controller(AuthController::class)
     ->name('auth.')
     ->group(function () {
         Route::post('/login', 'login')->middleware('throttle:5,1')->name('login');
-        Route::post('/signup', 'signup')->name('signup');
+        Route::post('/signup', 'signup')->middleware('throttle:5,1')->name('signup');;
         Route::post('/google', 'google')->name('google');
         Route::post('/logout', 'logout')->name('logout');
     });

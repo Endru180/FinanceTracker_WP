@@ -46,4 +46,13 @@ class GuestAccessTest extends TestCase
         $this->assertSame(0, Transaction::count());
         $this->assertSame(0, Goal::count());
     }
+
+    public function test_signup_is_rate_limited(): void
+    {
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/auth/signup', [])->assertSessionHasErrors();
+        }
+
+        $this->post('/auth/signup', [])->assertStatus(429);
+    }
 }
