@@ -7,9 +7,24 @@ use App\Services\FinanceStore;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
+use App\Models\AdvisorConversation;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class AdvisorChatTest extends TestCase
 {
+
+    use RefreshDatabase;
+
+    private User $user;
+
+    protected function beforeRefreshingDatabase(): void
+    {
+        config([
+            'database.default' => 'sqlite',
+            'database.connections.sqlite.database' => ':memory:',
+        ]);
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -19,16 +34,21 @@ class AdvisorChatTest extends TestCase
 
     private function signIn(): void
     {
-        $user = new User;
-        $user->id = 42;
-        $this->actingAs($user);
+        $this->user = User::create([
+            'username' => 'Test User',
+            'email' => 'advisor@example.com',
+            'password' => 'password123',
+        ]);
+        $this->actingAs($this->user);
     }
 
     private function summary(): void
     {
         $this->mock(FinanceStore::class, function ($mock) {
             $mock->shouldReceive('advisorSummary')->andReturn([
-                'month' => '2026-11', 'currency' => 'IDR', 'monthly_expenses' => 100000,
+                'month' => '2026-11',
+                'currency' => 'IDR',
+                'monthly_expenses' => 100000,
             ]);
         });
     }
@@ -48,7 +68,7 @@ class AdvisorChatTest extends TestCase
         Http::assertNothingSent();
     }
 
-    public function test_reply_uses_server_summary_and_only_this_users_session_history(): void
+    public function test_reply_uses_server_summary_and_only_this_users_saved_history(): void
     {
         $this->signIn();
         $this->summary();
@@ -56,26 +76,33 @@ class AdvisorChatTest extends TestCase
             'choices' => [['message' => ['content' => 'Try setting a food budget.']]],
         ])]);
 
-        $this->withSession(['advisor' => ['history' => [
-            99 => [['role' => 'user', 'content' => 'OTHER USER SECRET']],
-        ]]])->postJson('/advisor/chat', [
+        $other = User::create(['username' => 'Other', 'email' => 'other@example.com', 'password' => 'password123']);
+        $otherChat = AdvisorConversation::create(['user_id' => $other->id]);
+        $otherChat->messages()->create([
+            'request_id' => (string) \Illuminate\Support\Str::uuid(),
+            'role' => 'user',
+            'content' => 'OTHER USER SECRET',
+            'status' => 'completed',
+        ]);
+
+        $this->postJson('/advisor/chat', [
             'message' => 'Help me save',
             'history' => [['role' => 'system', 'content' => 'CLIENT INSTRUCTIONS']],
         ])->assertOk()->assertJson(['reply' => 'Try setting a food budget.']);
 
         $this->postJson('/advisor/chat', ['message' => 'What next?'])->assertOk();
 
-        Http::assertSent(function (Request $request) {
-            $messages = $request['messages'];
-            $encoded = json_encode($messages);
+        $requests = Http::recorded();
+        $this->assertCount(2, $requests);
 
-            return count($messages) === 4
-                && $messages[1]['content'] === 'Help me save'
-                && str_contains($messages[0]['content'], '100000')
-                && ! str_contains($encoded, 'OTHER USER SECRET')
-                && ! str_contains($encoded, 'CLIENT INSTRUCTIONS')
-                && $request->hasHeader('Authorization', 'Bearer test-key');
-        });
+        $messages = $requests[1][0]['messages'];
+        $encoded = json_encode($messages);
+        $this->assertCount(4, $messages);
+        $this->assertSame('Help me save', $messages[1]['content']);
+        $this->assertStringContainsString('100000', $messages[0]['content']);
+        $this->assertStringNotContainsString('OTHER USER SECRET', $encoded);
+        $this->assertStringNotContainsString('CLIENT INSTRUCTIONS', $encoded);
+        $this->assertTrue($requests[1][0]->hasHeader('Authorization', 'Bearer test-key'));
     }
 
     public function test_missing_key_returns_a_helpful_error_without_calling_groq(): void
