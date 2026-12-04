@@ -13,8 +13,13 @@
     <main class="ml-60 px-10 py-10" x-data="{ open: null }" x-on:keydown.escape.window="open = null">
 
         @if ($viewAll)
-            <a href="{{ route('goals.index') }}" aria-label="Back to goals" class="mb-6 flex h-9 w-9 items-center justify-center rounded-md border border-border text-muted transition-colors hover:border-accent hover:text-ink">&lt;</a>
+            <a href="{{ route('goals.index') }}" 
+               aria-label="Back to goals" 
+               class="mb-6 px-4 inline-flex h-9 items-center justify-center rounded-md border border-border text-muted transition-colors hover:border-accent hover:text-ink"
+            > Back</a>
+
             <h1 class="mb-1 font-display text-2xl font-semibold text-ink">Category Goals</h1>
+            
             <p class="mb-8 text-sm text-muted">Select an expense category to set its goal and reminders.</p>
         @else
             <h1 class="mb-8 font-display text-2xl font-semibold text-ink">Goals</h1>
@@ -54,7 +59,12 @@
                                 <div class="mt-2 h-1 rounded-full bg-surface-raised">
                                     <div class="h-1 rounded-full {{ $row['spent'] > $goalAmount ? 'bg-danger' : 'bg-accent' }}" style="width: {{ round(min($row['spent'] / $goalAmount, 1) * 100, 1) }}%"></div>
                                 </div>
+                            @else
+                                <div class="mt-2 h-1 rounded-full bg-surface-raised">
+                                    <div class="h-1 rounded-full {{ $row['spent'] > $goalAmount ? 'bg-danger' : 'bg-accent' }}" style="width: {{ 0 }}%"></div>
+                                </div>
                             @endif
+                            
                         </button>
                     @empty
                         <p class="py-3 text-sm text-muted">{{ $viewAll ? 'Add an expense category in Profile to set a budget goal.' : 'Add an expense transaction to see your biggest spending categories here.' }}</p>
@@ -62,7 +72,7 @@
                 </div>
 
                 @unless ($viewAll)
-                    <a href="{{ route('goals.index', ['view' => 'all']) }}" class="mt-3 inline-block text-xs text-accent hover:underline">View detail →</a>
+                    <a href="{{ route('goals.index', ['view' => 'all']) }}" class="mt-3 inline-block text-xs text-accent hover:underline">View detail</a>
                 @endunless
             </section>
         </div>
@@ -73,8 +83,8 @@
                 <form method="POST" action="{{ route('goals.overall') }}" class="space-y-4">
                     @csrf
 
-                    <section class="rounded-md border border-border bg-bg p-4">
-                        <h3 class="text-sm font-medium text-ink">Goal</h3>
+                    <section class>
+                        
                         <p class="mb-3 mt-1 text-xs text-muted">The most you plan to spend across all categories this month.</p>
                         <label for="overall-amount" class="sr-only">Goal amount in Rp</label>
                         <input

@@ -39,3 +39,13 @@
 body {
     @apply bg-bg text-ink font-body antialiased;
 }
+
+select {
+    appearance: none;
+    padding-right: 2.5rem;
+
+    background-image: url('../icons/downArrow.svg');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+}

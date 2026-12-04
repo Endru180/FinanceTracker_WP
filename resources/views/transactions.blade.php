@@ -172,6 +172,7 @@
                 <form method="POST" action="{{ route('transactions.update', $t['id']) }}">
                     @csrf
 
+                    <!-- Opens the transaction fields components in the components directory -->
                     <x-transaction-fields :tx="$t" :prefix="'edit'.$t['id']" :categories="$categories" :category-groups="$categoryGroups" :accounts="$accounts" />
 
                     <div class="mt-8 flex justify-end gap-3">

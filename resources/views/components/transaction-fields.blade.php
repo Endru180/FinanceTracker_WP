@@ -48,6 +48,7 @@
     <div>
         <label for="{{ $prefix }}-category" class="{{ $label }}">Category</label>
         <select id="{{ $prefix }}-category" name="category" class="{{ $input }}">
+
             @foreach ($categoryGroups as $type => $names)
                 <optgroup label="{{ $type }}">
                     @foreach ($names as $category)
@@ -55,7 +56,9 @@
                     @endforeach
                 </optgroup>
             @endforeach
+
         </select>
+
         <p class="mt-1.5 text-xs text-muted">Income adds to your account balance. Expenses subtract from it.</p>
     </div>
 
