@@ -60,9 +60,9 @@ return [
     |--------------------------------------------------------------------------
     |
     | Here you may specify the default timezone for your application, which
-    | will be used by the PHP date and date-time functions. The timezone
-    | is set to "UTC" by default as it is suitable for most use cases.
-    |
+    | will be used by the PHP date and date-time functions. 
+    | Mantra is fixed to Asia/Jakarta so that "today" and "this month" match the users' local dates.
+    | This is not read from .env on purpose.
     */
 
     'timezone' => 'Asia/Jakarta',

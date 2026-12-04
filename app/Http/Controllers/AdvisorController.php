@@ -23,6 +23,7 @@ class AdvisorController extends Controller
         }
 
         $messages = $conversation->messages()
+            ->where('status', 'completed')
             ->when($data['before'] ?? null, fn ($query, $before) => $query->where('id', '<', $before))
             ->orderByDesc('id')->limit(51)->get();
 

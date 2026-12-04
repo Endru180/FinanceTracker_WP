@@ -38,7 +38,7 @@ class GoalController extends Controller
 
     public function saveOverall(Request $request, FinanceStore $store)
     {
-        $data = $request->validate(['amount' => ['nullable', 'numeric', 'min:0']]);
+        $data = $request->validate(['amount' => ['nullable', 'numeric', 'min:0', 'max:2147483647']]);
         $store->saveOverallGoal((int) ($data['amount'] ?? 0));
 
         return back()->with('status', 'Overall goal saved.');
@@ -61,7 +61,7 @@ class GoalController extends Controller
     {
         return $request->validate([
             'category' => ['required', Rule::in($store->categories('Expense'))],
-            'amount' => ['nullable', 'numeric', 'min:0'],
+            'amount' => ['amount' => ['nullable', 'numeric', 'min:0', 'max:2147483647']],
             'reminders.custom_percent' => ['nullable', 'integer', 'between:1,100', 'required_if:reminders.custom_enabled,1'],
         ], [
             'reminders.custom_percent.required_if' => self::REMINDER_ERROR,

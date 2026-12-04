@@ -115,7 +115,7 @@ class TransactionController extends Controller
         return $request->validate([
             'name' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:500'],
-            'amount' => ['required', 'numeric', 'min:1'],
+            'amount' => ['required', 'numeric', 'min:1', 'max:9999999999'],
             'category' => ['required', Rule::in($store->categories())],
             'account_id' => ['required', Rule::in(array_column($store->accounts(), 'id'))],
             'date' => ['required', 'date_format:Y-m-d'],
