@@ -44,11 +44,6 @@ class AuthController extends Controller
         return $this->startSession($request);
     }
 
-    public function google()
-    {
-        return back()->withErrors(['error' => 'Sign in with Google is not available yet.']);
-    }
-
     public function logout(Request $request)
     {
         Auth::logout();

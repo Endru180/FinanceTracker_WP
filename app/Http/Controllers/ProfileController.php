@@ -13,10 +13,6 @@ class ProfileController extends Controller
     {
         $user = $store->profile();
 
-        if (! $user['signed_in']) {
-            return redirect()->route('login');
-        }
-
         return view('profile', [
             'user' => $user,
             'accounts' => $store->accounts(),

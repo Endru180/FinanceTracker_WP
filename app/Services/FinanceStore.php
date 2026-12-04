@@ -36,13 +36,12 @@ class FinanceStore
         $user = Auth::user();
 
         if (! $user) {
-            return ['name' => 'Guest', 'email' => '', 'method' => null, 'signed_in' => false];
+            return ['name' => 'Guest', 'email' => '', 'signed_in' => false];
         }
 
         return [
             'name' => $user->username,
             'email' => $user->email,
-            'method' => 'email',
             'signed_in' => true,
         ];
     }
@@ -65,7 +64,6 @@ class FinanceStore
                 'id' => $account->id,
                 'name' => $account->account_name,
                 'type' => $account->account_type,
-                'starting_balance' => (float) $account->balance,
                 'balance' => $account->currentBalance(),
                 'transaction_count' => $account->transactions_count,
             ])

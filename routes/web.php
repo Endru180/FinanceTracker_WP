@@ -8,15 +8,21 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
+// Login routing
 Route::view('/login', 'auth.login')->middleware('guest')->name('login');
+
+// Dashbord routing
 Route::get('/', [DashboardController::class, 'index'])
     ->name('dashboard');
 
+// Register routing
 Route::view('/register', 'auth.register')
     ->middleware('guest')
     ->name('register');
 
+// About us page routing
 Route::view('/about', 'about')->name('about');
+
 
 Route::get('/advisor/history', [AdvisorController::class, 'history'])
     ->middleware('auth')
@@ -30,6 +36,7 @@ Route::get('/transactions', [TransactionController::class, 'index'])->name('tran
 Route::get('/goals', [GoalController::class, 'index'])->name('goals.index');
 
 Route::middleware('auth')->group(function () {
+
     Route::controller(TransactionController::class)
         ->prefix('transactions')
         ->name('transactions.')
@@ -39,6 +46,7 @@ Route::middleware('auth')->group(function () {
             Route::post('/{id}/delete', 'destroy')->whereNumber('id')->name('destroy');
         });
 
+
     Route::controller(GoalController::class)
         ->prefix('goals')
         ->name('goals.')
@@ -46,6 +54,7 @@ Route::middleware('auth')->group(function () {
             Route::post('/overall', 'saveOverall')->name('overall');
             Route::post('/category', 'saveCategory')->name('category');
         });
+
 
     Route::controller(ProfileController::class)->group(function () {
         Route::get('/profile', 'show')->name('profile');
@@ -60,12 +69,12 @@ Route::middleware('auth')->group(function () {
     });
 });
 
+
 Route::controller(AuthController::class)
     ->prefix('auth')
     ->name('auth.')
     ->group(function () {
         Route::post('/login', 'login')->middleware('throttle:5,1')->name('login');
-        Route::post('/signup', 'signup')->middleware('throttle:5,1')->name('signup');;
-        Route::post('/google', 'google')->name('google');
+        Route::post('/signup', 'signup')->middleware('throttle:5,1')->name('signup');
         Route::post('/logout', 'logout')->name('logout');
     });
