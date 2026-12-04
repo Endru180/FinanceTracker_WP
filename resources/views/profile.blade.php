@@ -23,7 +23,7 @@
 
                     <div class="flex-1">
                         <label for="profile-name" class="{{ $label }}">Your name</label>
-                        <input id="profile-name" name="name" type="text" value="{{ $user['name'] }}" maxlength="60" required class="{{ $input }}">
+                        <input id="profile-name" name="name" type="text" value="{{ $user['name'] }}" maxlength="50" required class="{{ $input }}">
                     </div>
 
                     <button type="submit" class="{{ $primary }}">Save</button>

@@ -95,6 +95,26 @@ class IncomeSupportTest extends TestCase
         $this->assertDatabaseCount('goals', 1);
     }
 
+    public function test_goals_page_shows_all_expense_categories_including_those_without_transactions(): void
+    {
+        foreach (['Essentials', 'Hobbies', 'Travel'] as $name) {
+            auth()->user()->categories()->create(['category_name' => $name, 'type' => 'Expense']);
+        }
+        app(FinanceStore::class)->addTransaction($this->transaction('Food', 100));
+
+        foreach (['/goals', '/goals?view=all'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertViewHas('rows', function ($rows) {
+                    return array_column($rows, 'category') === ['Essentials', 'Food', 'Hobbies', 'Travel']
+                        && array_column($rows, 'spent') === [0, 100, 0, 0];
+                })
+                ->assertSee('Overall Budget Goal')
+                ->assertSee('Overall goal')
+                ->assertDontSee('View detail')
+                ->assertDontSee('Back to goals');
+        }
+    }
+
     public function test_income_never_triggers_spending_reminders_even_with_an_existing_goal(): void
     {
         foreach (['Salary', 'Food'] as $category) {

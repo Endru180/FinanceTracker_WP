@@ -46,7 +46,7 @@ class CategoryPrivacyTest extends TestCase
         $this->assertSame(['Private lunch'], $store->categories());
         $this->assertSame(['Expense' => ['Private lunch']], $store->categoryGroups());
 
-        foreach (['/profile', '/transactions', '/goals?view=all'] as $url) {
+        foreach (['/profile', '/transactions', '/goals'] as $url) {
             $this->get($url)->assertOk()->assertSee('Private lunch')->assertDontSee('Secret salary');
         }
 
@@ -188,7 +188,7 @@ class CategoryPrivacyTest extends TestCase
         $this->user('alice')->categories()->create(['category_name' => 'Secret', 'type' => 'Expense']);
         $this->assertSame([], app(FinanceStore::class)->categories());
         $this->get('/transactions')->assertOk()->assertDontSee('Secret');
-        $this->get('/goals?view=all')->assertOk()->assertDontSee('Secret');
+        $this->get('/goals')->assertOk()->assertDontSee('Secret');
     }
 
     public function test_pivot_migration_leaves_existing_transactions_and_goals_intact(): void

@@ -36,6 +36,10 @@
     --faint: 200 202 206;
 }
 
+[data-theme="light"] .sidebar-icon {
+    filter: brightness(0);
+}
+
 body {
     @apply bg-bg text-ink font-body antialiased;
 }

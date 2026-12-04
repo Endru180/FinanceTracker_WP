@@ -10,17 +10,13 @@ class GoalController extends Controller
 {
     private const REMINDER_ERROR = 'Enter a custom reminder between 1 and 100.';
 
-    public function index(Request $request, FinanceStore $store)
+    public function index(FinanceStore $store)
     {
         $month = FinanceStore::ofType($store->monthTransactions(), 'Expense');
         $totals = FinanceStore::totalsByCategory($month);
         $spentByCategory = array_column($totals, 'total', 'category');
 
-        
-        $viewAll = $request->query('view') === 'all';
-        $names = $viewAll
-            ? $store->categories('Expense')
-            : array_column(array_slice($totals, 0, 3), 'category');
+        $names = $store->categories('Expense');
 
         $rows = array_map(fn ($name) => [
             'category' => (string) $name,
@@ -29,7 +25,6 @@ class GoalController extends Controller
         ], $names);
 
         return view('goals', [
-            'viewAll' => $viewAll,
             'rows' => $rows,
             'spentThisMonth' => FinanceStore::sum($month),
             'overallGoal' => $store->overallGoal(),

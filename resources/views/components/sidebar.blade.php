@@ -3,10 +3,10 @@
 @php
     $user = $store->profile();
     $items = [
-        ['label' => 'Dashboard', 'icon' => '⊞', 'route' => 'dashboard', 'match' => 'dashboard'],
-        ['label' => 'Transactions', 'icon' => '≡', 'route' => 'transactions.index', 'match' => 'transactions.*'],
-        ['label' => 'Goals', 'icon' => '◆', 'route' => 'goals.index', 'match' => 'goals.*'],
-        ['label' => 'About', 'icon' => 'ⓘ', 'route' => 'about', 'match' => 'about'],
+        ['label' => 'Dashboard', 'icon' => 'dashboard.svg', 'route' => 'dashboard', 'match' => 'dashboard'],
+        ['label' => 'Transactions', 'icon' => 'transactions.svg', 'route' => 'transactions.index', 'match' => 'transactions.*'],
+        ['label' => 'Goals', 'icon' => 'goals.svg', 'route' => 'goals.index', 'match' => 'goals.*'],
+        ['label' => 'About', 'icon' => 'about.svg', 'route' => 'about', 'match' => 'about'],
     ];
     $profileActive = request()->routeIs('profile');
     $profileClass = 'flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left transition-colors hover:bg-surface-raised '
@@ -32,7 +32,12 @@
                 @endif
                 class="mb-1 flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors {{ $active ? 'bg-surface-raised text-accent' : 'text-muted hover:bg-surface-raised hover:text-ink' }}"
             >
-                <span class="text-base">{{ $item['icon'] }}</span>
+                <img
+                    src="{{ Vite::asset('resources/icons/'.$item['icon']) }}"
+                    alt=""
+                    class="sidebar-icon h-5 w-5 shrink-0"
+                >
+
                 {{ $item['label'] }}
             </a>
         @endforeach
@@ -44,8 +49,16 @@
             @click="toggle()"
             class="mb-1 flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-surface-raised hover:text-ink"
         >
-            <span class="text-base" aria-hidden="true" x-text="light ? '☾' : '☀'"></span>
+            <img
+                :src="light
+                    ? '{{ Vite::asset('resources/icons/moon.svg') }}'
+                    : '{{ Vite::asset('resources/icons/sun.svg') }}'"
+                alt=""
+                class="h-5 w-5 shrink-0"
+            >
+
             <span x-text="light ? 'Dark mode' : 'Light mode'"></span>
+
         </button>
 
         @if ($user['signed_in'])

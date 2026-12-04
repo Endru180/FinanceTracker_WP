@@ -34,7 +34,7 @@
                         <input id="signup-name" name="name" type="text"
                                value="{{ old('name') }}"
                                placeholder="Your name" autocomplete="name"
-                               maxlength="60" required autofocus
+                               maxlength="50" required autofocus
                                class="{{ $input }}">
                     </div>
 

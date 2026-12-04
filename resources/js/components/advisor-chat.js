@@ -52,7 +52,7 @@ export default function advisorChat({ authenticated, historyUrl, chatUrl }) {
             const previousHeight = list.scrollHeight;
 
             try {
-                // Note : HistoryUrl is the link to the HistoryController Route
+                // historyUrl points to the advisor.history route handled by AdvisorController::history().
                 const url = new URL(historyUrl);
 
                 // If older is true, then we search for older messages that have not been loaded yet
