@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 use App\Models\AdvisorConversation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 
 class AdvisorChatTest extends TestCase
 {
@@ -129,6 +130,21 @@ class AdvisorChatTest extends TestCase
         }
     }
 
+    public function test_truncated_replies_are_marked_with_an_ellipsis(): void
+    {
+        $this->signIn();
+        $this->summary();
+        Http::fake(['api.groq.com/*' => Http::response([
+            'choices' => [['finish_reason' => 'length', 'message' => ['content' => 'Tip 1: cut small expenses and']]],
+        ])]);
+
+        $this->postJson('/advisor/chat', ['message' => 'Help'])
+            ->assertOk()
+            ->assertJson(['reply' => 'Tip 1: cut small expenses and…']);
+
+        Http::assertSent(fn(Request $request) => $request['max_completion_tokens'] === 1000);
+    }
+
     public function test_empty_reply_is_handled(): void
     {
         $this->signIn();
@@ -143,6 +159,25 @@ class AdvisorChatTest extends TestCase
         $this->summary();
         Http::fake(['api.groq.com/*' => Http::failedConnection()]);
         $this->postJson('/advisor/chat', ['message' => 'Help'])->assertStatus(503);
+    }
+
+    public function test_history_hides_failed_and_pending_messages(): void
+    {
+        $this->signIn();
+        $chat = AdvisorConversation::create(['user_id' => $this->user->id]);
+        foreach (['completed', 'failed', 'pending'] as $status) {
+            $chat->messages()->create([
+                'request_id' => (string) Str::uuid(),
+                'role' => 'user',
+                'content' => "message {$status}",
+                'status' => $status,
+            ]);
+        }
+
+        $this->getJson('/advisor/history')
+            ->assertOk()
+            ->assertJsonCount(1, 'messages')
+            ->assertJsonPath('messages.0.content', 'message completed');
     }
 
     public function test_chat_requests_are_rate_limited(): void
