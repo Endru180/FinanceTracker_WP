@@ -27,7 +27,7 @@ class ProfileController extends Controller
 
     public function updateName(Request $request, FinanceStore $store)
     {
-        $data = $request->validate(['name' => ['required', 'string', 'max:60']]);
+        $data = $request->validate(['name' => ['required', 'string', 'max:50']]);
         $store->updateName($data['name']);
 
         return back()->with('status', 'Name saved.');
@@ -101,7 +101,7 @@ class ProfileController extends Controller
         return $request->validate([
             'name' => ['required', 'string', 'max:50'],
             'type' => ['required', Rule::in(FinanceStore::ACCOUNT_TYPES)],
-            'balance' => ['required', 'numeric'],
+            'balance' => ['required', 'numeric', 'between:-9999999999,9999999999'],
         ]);
     }
 }
