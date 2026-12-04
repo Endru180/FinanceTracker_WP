@@ -235,9 +235,9 @@
 
             {{-- No account/category yet — nothing to add a transaction with --}}
             <div class="fixed bottom-8 right-8 max-w-xs rounded-md border border-border bg-surface-raised px-4 py-3 text-sm text-muted shadow-lg">
-                Tambahin akun & kategori dulu di
+                Add account and category first in
                 <a href="{{ route('profile') }}" class="text-accent hover:underline">Profile</a>
-                sebelum bisa nyatet transaksi.
+                before you're able to record transactions.
             </div>
         @endif
     </main>
