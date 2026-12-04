@@ -16,7 +16,7 @@ class GoalController extends Controller
         $totals = FinanceStore::totalsByCategory($month);
         $spentByCategory = array_column($totals, 'total', 'category');
 
-        // ?view=all shows every category; otherwise only the 3 biggest this month
+        
         $viewAll = $request->query('view') === 'all';
         $names = $viewAll
             ? $store->categories('Expense')

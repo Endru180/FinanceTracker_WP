@@ -6,8 +6,11 @@ use App\Models\Account;
 use App\Models\Category;
 use App\Models\Goal;
 use App\Models\Transaction;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class FinanceStore
 {
@@ -122,19 +125,19 @@ class FinanceStore
 
     public function categories(?string $type = null): array
     {
-        return Category::when($type, fn ($query) => $query->where('type', $type))
+        return $this->ownCategories()->when($type, fn ($query) => $query->where('type', $type))
             ->orderBy('category_name')->pluck('category_name')->all();
     }
 
     public function categoryGroups(): array
     {
-        return Category::orderBy('category_name')->get()
+        return $this->ownCategories()->orderBy('category_name')->get()
             ->groupBy('type')->map(fn ($categories) => $categories->pluck('category_name')->all())->all();
     }
 
     public function categoryCount(string $name): int
     {
-        return Transaction::whereHas('category', fn ($query) => $query->where('category_name', $name))->count();
+        return $this->ownTransactions()->where('category_id', $this->categoryId($name))->count();
     }
 
     public function addCategory(string $raw, string $type = 'Expense'): ?string
@@ -153,18 +156,32 @@ class FinanceStore
             return 'Invalid category type.';
         }
 
-        if (Category::whereRaw('LOWER(category_name) = ?', [mb_strtolower($name)])->exists()) {
-            return "\"{$name}\" already exists.";
-        }
+        // The shared lock prevents different users from creating the same category concurrently.
+        $lockKey = 'category:create:'.hash('sha256', mb_strtolower($name).'|'.$type);
 
-        Category::create(['category_name' => $name, 'type' => $type]);
+        return Cache::lock($lockKey, 10)->block(5, fn () => DB::transaction(function () use ($name, $type) {
+            // Serialize category creation for this user, including duplicate checks.
+            $user = User::whereKey(Auth::id())->lockForUpdate()->firstOrFail();
 
-        return null;
+            if ($this->ownCategories()->whereRaw('LOWER(category_name) = ?', [mb_strtolower($name)])->exists()) {
+                return "\"{$name}\" already exists.";
+            }
+
+            $category = Category::whereRaw('LOWER(category_name) = ?', [mb_strtolower($name)])
+                ->where('type', $type)
+                ->orderBy('id')
+                ->first()
+                ?? Category::create(['category_name' => $name, 'type' => $type]);
+
+            $user->categories()->attach($category->id);
+
+            return null;
+        }));
     }
 
     public function deleteCategory(string $name): ?string
     {
-        $category = Category::where('category_name', $name)->first();
+        $category = $this->ownCategories()->where('category_name', $name)->first();
 
         if (! $category) {
             return 'That category no longer exists.';
@@ -176,11 +193,14 @@ class FinanceStore
             return "{$name} has {$transactionCount} transaction(s). Change or delete them first.";
         }
 
-        if (Category::count() <= 1) {
+        if ($this->ownCategories()->count() <= 1) {
             return 'You need at least one category.';
         }
 
-        $category->delete();
+        DB::transaction(function () use ($category) {
+            Goal::where('user_id', Auth::id())->where('category_id', $category->id)->delete();
+            $category->users()->detach(Auth::id());
+        });
 
         return null;
     }
@@ -203,8 +223,6 @@ class FinanceStore
             $this->ownTransactions()->whereDate('transaction_date', now()->toDateString())
         );
     }
-
-    
 
     public function advisorSummary(): array
     {
@@ -230,7 +248,6 @@ class FinanceStore
                 ])->values()->all(),
         ];
     }
-    
 
     /** Returns a reminder when the new transaction pushes a goal past one of its reminder points. */
     public function addTransaction(array $data): ?array
@@ -335,6 +352,11 @@ class FinanceStore
         return Account::where('user_id', Auth::id());
     }
 
+    private function ownCategories(): Builder
+    {
+        return Category::whereHas('users', fn ($query) => $query->where('users.id', Auth::id()));
+    }
+
     private function ownTransactions(): Builder
     {
         return Transaction::whereHas('account', fn ($query) => $query->where('user_id', Auth::id()));
@@ -379,9 +401,9 @@ class FinanceStore
         ];
     }
 
-    private function categoryId(string $name): ?int
+    private function categoryId(string $name): int
     {
-        return Category::where('category_name', $name)->value('id');
+        return $this->ownCategories()->where('category_name', $name)->firstOrFail()->id;
     }
 
     private function goalFor(?int $categoryId): ?Goal

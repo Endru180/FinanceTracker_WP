@@ -40,8 +40,8 @@ class IncomeSupportTest extends TestCase
             'account_type' => 'Cash',
             'balance' => 1000,
         ]);
-        Category::create(['category_name' => 'Food', 'type' => 'Expense']);
-        Category::create(['category_name' => 'Salary', 'type' => 'Income']);
+        $user->categories()->create(['category_name' => 'Food', 'type' => 'Expense']);
+        $user->categories()->create(['category_name' => 'Salary', 'type' => 'Income']);
     }
 
     private function transaction(string $category, int $amount, ?string $date = null): array

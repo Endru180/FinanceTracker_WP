@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Account;
+use App\Models\Category;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -76,6 +77,35 @@ class AuthenticationFlowTest extends TestCase
 
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', ['email' => 'new@example.com']);
+        $this->assertSame(
+            ['Essentials', 'Food', 'Hobbies'],
+            auth()->user()->categories()->orderBy('category_name')->pluck('category_name')->all()
+        );
+        $this->assertSame(3, auth()->user()->categories()->where('type', 'Expense')->count());
+    }
+
+    public function test_registration_reuses_default_expense_categories_and_keeps_other_categories_private(): void
+    {
+        $existing = $this->createUser();
+        $food = $existing->categories()->create(['category_name' => 'food', 'type' => 'Expense']);
+        $existing->categories()->create(['category_name' => 'Hobbies', 'type' => 'Income']);
+        $existing->categories()->create(['category_name' => 'Private', 'type' => 'Expense']);
+
+        $this->post(route('auth.signup'), [
+            'name' => 'New User', 'email' => 'new@example.com', 'password' => 'password123',
+        ])->assertRedirect(route('dashboard'))->assertSessionHasNoErrors();
+
+        $user = auth()->user();
+        $this->assertSame(3, $user->categories()->count());
+        $this->assertTrue($user->categories()->whereKey($food->id)->exists());
+        $this->assertSame(3, $user->categories()->where('type', 'Expense')->count());
+        $this->assertFalse($user->categories()->where('category_name', 'Private')->exists());
+        $this->assertSame(1, Category::whereRaw('LOWER(category_name) = ?', ['food'])->count());
+
+        $this->post(route('categories.destroy'), ['name' => 'Hobbies'])->assertSessionHasNoErrors();
+        $this->post(route('categories.destroy'), ['name' => 'Essentials'])->assertSessionHasNoErrors();
+        $this->post(route('categories.destroy'), ['name' => 'food'])->assertSessionHasErrors('error');
+        $this->assertTrue($existing->categories()->whereKey($food->id)->exists());
     }
 
     public function test_guest_profile_visits_use_the_login_page(): void

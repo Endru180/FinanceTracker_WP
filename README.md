@@ -10,6 +10,7 @@
 
 ## Features
 - Expense and income tracking
+- Private categories linked to users through a `category_user` pivot table
 - Spending goals with reminders (overall and per category)
 - Dashboard with monthly and daily summary
 - AI finance advisor (Groq LLM API) with saved chat history
@@ -38,6 +39,11 @@ Laravel 11, PostgreSQL (Supabase), Blade, Tailwind CSS, Alpine.js, Vite.
 ### Important
 - Never commit `.env`. It contains the database password and API keys.
 - Never run `php artisan migrate:fresh` against the shared database. It deletes everyone's data.
+
+### Category migration
+Run `php artisan migrate` to create the `category_user` pivot table. The migration does not assign existing categories to users.
+
+Adding a category reuses an existing category record when its name (ignoring case) and type match, and adds only the current user's pivot membership. Otherwise, it creates the category and membership together. Names must be unique within each user's list. Visibility is controlled by pivot membership; transactions and goals remain private to each user. Removing a category detaches that user's membership and removes their category goal without affecting anyone else. New users receive Food, Hobbies, and Essentials as default expense categories during registration and can add more from Profile.
 
 ## Tests
 Tests run on an in-memory SQLite database (set in `phpunit.xml`), so they never touch Supabase.
