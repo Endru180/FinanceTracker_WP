@@ -40,17 +40,5 @@ Laravel 11, PostgreSQL (Supabase), Blade, Tailwind CSS, Alpine.js, Vite.
 - Never commit `.env`. It contains the database password and API keys.
 - Never run `php artisan migrate:fresh` against the shared database. It deletes everyone's data.
 
-### Category migration
-Run `php artisan migrate` to create the `category_user` pivot table. The migration does not assign existing categories to users.
-
-Adding a category reuses an existing category record when its name (ignoring case) and type match, and adds only the current user's pivot membership. Otherwise, it creates the category and membership together. Names must be unique within each user's list. Visibility is controlled by pivot membership; transactions and goals remain private to each user. Removing a category detaches that user's membership and removes their category goal without affecting anyone else. New users receive Food, Hobbies, and Essentials as default expense categories during registration and can add more from Profile.
-
-## Tests
-Tests run on an in-memory SQLite database (set in `phpunit.xml`), so they never touch Supabase.
-```
-npm run build
-php artisan test
-```
-
 ## ERD
 ![ERD](ERD.png)
