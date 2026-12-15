@@ -28,7 +28,6 @@ class Account extends Model
     /**
      * `balance` di kolom ini adalah saldo AWAL (opening balance).
      * Saldo yang ditampilkan ke user selalu dihitung ulang dari sini + transaksi,
-     * sesuai keputusan "computed on-the-fly" — bukan disimpan manual.
      */
     public function currentBalance(): float
     {
