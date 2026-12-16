@@ -11,10 +11,6 @@ use Illuminate\Support\Facades\Route;
 // Login routing
 Route::view('/login', 'auth.login')->middleware('guest')->name('login');
 
-// Dashbord routing
-Route::get('/', [DashboardController::class, 'index'])
-    ->name('dashboard');
-
 // Register routing
 Route::view('/register', 'auth.register')
     ->middleware('guest')
@@ -22,7 +18,6 @@ Route::view('/register', 'auth.register')
 
 // About us page routing
 Route::view('/about', 'about')->name('about');
-
 
 Route::get('/advisor/history', [AdvisorController::class, 'history'])
     ->middleware('auth')
@@ -32,15 +27,17 @@ Route::post('/advisor/chat', [AdvisorController::class, 'chat'])
     ->middleware(['auth', 'throttle:10,1'])
     ->name('advisor.chat');
 
-Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
-Route::get('/goals', [GoalController::class, 'index'])->name('goals.index');
-
 Route::middleware('auth')->group(function () {
+
+    // Dashboard routing
+    Route::get('/', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
     Route::controller(TransactionController::class)
         ->prefix('transactions')
         ->name('transactions.')
         ->group(function () {
+            Route::get('/', 'index')->name('index');
             Route::post('/', 'store')->name('store');
             Route::post('/{id}', 'update')->whereNumber('id')->name('update');
             Route::post('/{id}/delete', 'destroy')->whereNumber('id')->name('destroy');
@@ -51,6 +48,7 @@ Route::middleware('auth')->group(function () {
         ->prefix('goals')
         ->name('goals.')
         ->group(function () {
+            Route::get('/', 'index')->name('index');
             Route::post('/overall', 'saveOverall')->name('overall');
             Route::post('/category', 'saveCategory')->name('category');
         });
