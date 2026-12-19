@@ -71,4 +71,17 @@ Steps:
 | Nataniel Valen Andriko | 2802519303 | later |
 
 ## ERD
-![ERD](ERD.png)
+![ERD](docs/ERD.png)
+
+## Architecture overview
+
+Auto-generated from this repository with [GitDiagram](https://gitdiagram.com).
+
+<details>
+<summary>Show architecture diagram</summary>
+
+<img src="docs/gitdiagram.png" alt="Mantra architecture diagram generated with GitDiagram" width="900">
+
+</details>
+
+A request passes through the routes and their middleware (`auth`, `guest`, `throttle`); then a controller validates the input and calls the `FinanceStore` service. The service reads and writes Supabase PostgreSQL through Eloquent models, always scoped to the logged-in user, and the result is rendered as a Blade view. The AI advisor sends a summary of the user's finances to the Groq API. The app runs in Docker on Render, with secrets kept in environment variables.
