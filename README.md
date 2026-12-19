@@ -65,10 +65,10 @@ Steps:
 
 | Member | NIM | Contribution |
 |---|---|---|
-| Andrew Frederick Iskandar | 2802410264 | later |
-| Jason Nicholas Rahardjo | 2802411411 | later |
-| Bryan Vincent | 2802557232 | later |
-| Nataniel Valen Andriko | 2802519303 | later |
+| Andrew Frederick Iskandar | 2802410264 | Project setup and Supabase connection, Authentication, goals and categories, Renamed the app to Mantra and added the About page, Login protection: auth middleware on app pages, logout redirect, signup throttling and input limits, Automated tests for protected pages and login/logout, Docker deployment on Render, README and architecture overview |
+| Jason Nicholas Rahardjo | 2802411411 | Implementation of the AI advisor feature, Assisted in redesigning the frontend display, Created a model and migrations for the Database, Backend bug fixing, Assisted in creating the PPT |
+| Bryan Vincent | 2802557232 | Making the login and registration page, Designing the PPT, Made the demo video |
+| Nataniel Valen Andriko | 2802519303 | Designing the website UI, Implementing the design on the front end, Basic back-end development, Creating and designing the presentation slides (PPT) |
 
 ## ERD
 ![ERD](docs/ERD.png)
