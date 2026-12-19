@@ -6,10 +6,10 @@
 >
     <testsuites>
         <testsuite name="Unit">
-            <file>tests/Unit/ExampleTest.php</file>
+            <directory>tests/Unit</directory>
         </testsuite>
         <testsuite name="Feature">
-            <file>tests/Feature/ExampleTest.php</file>
+            <directory>tests/Feature</directory>
         </testsuite>
     </testsuites>
     <source>
