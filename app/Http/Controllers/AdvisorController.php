@@ -39,13 +39,16 @@ class AdvisorController extends Controller
             'message' => ['required', 'string', 'max:2000'],
             'request_id' => ['nullable', 'uuid'],
         ]);
+
         $data['message'] = trim($data['message']);
+
         if ($data['message'] === '') {
             return response()->json(['message' => 'Enter a message first.'], 422);
         }
 
         // Serialize requests for one user's conversation across tabs.
         $lock = Cache::lock('advisor:'.$request->user()->getAuthIdentifier(), 60);
+        
         if (! $lock->get()) {
             return response()->json(['message' => 'A reply is already being generated. Please try again shortly.'], 409);
         }
@@ -57,9 +60,11 @@ class AdvisorController extends Controller
                 ['request_id' => $requestId, 'role' => 'user'],
                 ['content' => $data['message'], 'status' => 'pending'],
             );
+
             if ($message->content !== $data['message']) {
                 return response()->json(['message' => 'This request belongs to a different message.'], 422);
             }
+
             $savedReply = $conversation->messages()->where('request_id', $requestId)->where('role', 'assistant')->first();
             if ($savedReply) {
                 return response()->json(['reply' => $savedReply->content, 'messages' => [$message, $savedReply]]);
@@ -89,6 +94,7 @@ class AdvisorController extends Controller
             });
 
             return response()->json(['reply' => $reply, 'messages' => [$message, $savedReply]]);
+            
         } finally {
             $lock->release();
         }

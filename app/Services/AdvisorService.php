@@ -12,7 +12,7 @@ class AdvisorService
     {
         $key = config('services.groq.api_key');
 
-        if (! is_string($key) || trim($key) === '' || $key === 'your_groq_api_key_here') {
+        if (!is_string($key) || trim($key) === '') {
             throw new HttpException(503, 'The advisor is not configured yet. Add a Groq API key on the server.');
         }
 
@@ -28,8 +28,7 @@ class AdvisorService
 
 
         try {
-            $response = Http::withToken($key)->acceptJson()->connectTimeout(5)->timeout(30)
-                ->post('https://api.groq.com/openai/v1/chat/completions', [
+            $response = Http::withToken($key)->acceptJson()->connectTimeout(5)->timeout(30)->post('https://api.groq.com/openai/v1/chat/completions', [
                     'model' => config('services.groq.model'),
                     'messages' => [
                         ['role' => 'system', 'content' => $instructions],
@@ -62,10 +61,6 @@ class AdvisorService
             throw new HttpException(503, 'The advisor returned an empty reply. Please try again.');
         }
 
-
-        if ($response->json('choices.0.finish_reason') === 'length') {
-            return rtrim($reply) . '…';
-        }
 
         return trim($reply);
     }
