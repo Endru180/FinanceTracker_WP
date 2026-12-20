@@ -56,7 +56,7 @@ class GoalController extends Controller
     {
         return $request->validate([
             'category' => ['required', Rule::in($store->categories('Expense'))],
-            'amount' => ['amount' => ['nullable', 'numeric', 'min:0', 'max:2147483647']],
+            'amount' => ['nullable', 'numeric', 'min:0', 'max:2147483647'],
             'reminders.custom_percent' => ['nullable', 'integer', 'between:1,100', 'required_if:reminders.custom_enabled,1'],
         ], [
             'reminders.custom_percent.required_if' => self::REMINDER_ERROR,
