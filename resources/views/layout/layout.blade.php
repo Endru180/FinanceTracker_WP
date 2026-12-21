@@ -20,7 +20,17 @@
     </head>
 
     <body>
-        <div class="min-h-screen bg-bg">
+        <div class="min-h-screen bg-bg" x-data="{ nav: false }">
+            {{-- Top bar, HP only --}}
+            <header class="fixed inset-x-0 top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-surface px-4 md:hidden">
+                <button type="button" @click="nav = true" aria-label="Open menu" class="rounded-md p-2 text-ink hover:bg-surface-raised">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <span class="font-display text-lg font-semibold text-ink">Mantra<span class="text-accent">.</span></span>
+            </header>
+
+            <div x-show="nav" x-cloak @click="nav = false" class="fixed inset-0 z-30 bg-black/50 md:hidden"></div>
+
             <x-sidebar />
             {{ $slot }}
         </div>

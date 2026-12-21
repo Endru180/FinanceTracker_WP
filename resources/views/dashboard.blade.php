@@ -8,7 +8,7 @@
 
 <x-layout title="Dashboard">
     
-    <main class="ml-60 px-10 py-10" x-data="{ cat: null }">
+    <main class="px-4 pt-20 pb-10 md:ml-60 md:px-10 md:pt-10" x-data="{ cat: null }">
         <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-8">
             <div class="min-w-0">
                 <h2 class="mb-1 font-display text-3xl font-semibold text-ink">

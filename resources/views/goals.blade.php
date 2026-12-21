@@ -10,7 +10,7 @@
 @endphp
 
 <x-layout title="Goals">
-    <main class="ml-60 px-10 py-10" x-data="{ open: null }" x-on:keydown.escape.window="open = null">
+    <main class="px-4 pt-20 pb-10 md:ml-60 md:px-10 md:pt-10" x-data="{ open: null }" x-on:keydown.escape.window="open = null">
 
         <h1 class="mb-8 font-display text-2xl font-semibold text-ink">Goals</h1>
 
