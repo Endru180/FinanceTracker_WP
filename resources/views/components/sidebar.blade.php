@@ -16,7 +16,8 @@
 
 <aside
     x-data="themeToggle"
-    class="fixed left-0 top-0 flex h-screen w-60 flex-col border-r border-border bg-surface"
+    class="fixed left-0 top-0 z-40 flex h-screen w-60 -translate-x-full flex-col border-r border-border bg-surface transition-transform md:translate-x-0"
+    :class="nav && '!translate-x-0'"
 >
     <div class="px-6 py-6">
         <span class="font-display text-lg font-semibold text-ink">Mantra<span class="text-accent">.</span></span>

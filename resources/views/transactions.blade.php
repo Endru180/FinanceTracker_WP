@@ -6,7 +6,7 @@
 
 <x-layout title="Transactions">
     <main
-        class="ml-60 px-10 py-10 pb-28"
+        class="px-4 pt-20 pb-28 md:ml-60 md:px-10 md:pt-10"
         x-data="transactionsPage"
         x-on:keydown.escape.window="filterOpen = false; activePopupId = null; editing = null; adding = false"
     >

@@ -11,7 +11,7 @@
 @endphp
 
 <x-layout title="About">
-    <main class="ml-60 px-10 py-10">
+    <main class="px-4 pt-20 pb-10 md:ml-60 md:px-10 md:pt-10">
         <h1 class="mb-2 font-display text-2xl font-semibold text-ink">About Mantra<span class="text-accent">.</span></h1>
         <p class="mb-10 max-w-2xl text-sm text-muted">
             Mantra is a personal finance tracker with an AI advisor. Record your income and
